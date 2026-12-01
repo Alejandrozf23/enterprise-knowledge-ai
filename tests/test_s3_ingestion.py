@@ -308,3 +308,62 @@ def test_lambda_handler_accepts_s3_test_event():
         "processed_objects": 0,
         "results": [],
     }
+
+def extract_ingestion_summaries(caplog):
+    prefix = "ingestion_summary "
+
+    return [
+        json.loads(record.getMessage()[len(prefix):])
+        for record in caplog.records
+        if record.name == "lambda_handler"
+        and record.getMessage().startswith(prefix)
+    ]
+
+def test_lambda_handler_logs_aggregated_statistics(
+    monkeypatch,
+    caplog,
+):
+    client = FakeS3({
+        "incoming/first.json": (
+            b'[{"title":"RAG","content":"one"},'
+            b'{"title":" rag ","content":"one"},'
+            b'{"title":"AWS","content":"two"}]'
+        ),
+        "incoming/second.jsonl": (
+            b'{"title":"Python","content":"three"}\n'
+            b'{"title":"RAG","content":"one"}\n'
+        ),
+    })
+
+    monkeypatch.setitem(
+        sys.modules,
+        "boto3",
+        SimpleNamespace(client=lambda service: client),
+    )
+
+    with caplog.at_level("INFO", logger="lambda_handler"):
+        result = lambda_handler(
+            make_event(
+                "incoming/first.json",
+                "incoming/second.jsonl",
+            ),
+            None,
+        )
+
+    summaries = extract_ingestion_summaries(caplog)
+
+    assert result["processed_objects"] == 2
+
+    assert summaries == [
+        {
+            "event": "ingestion_completed",
+            "processed_objects": 2,
+            "documents": {
+                "total": 5,
+                "unique": 4,
+                "duplicates": 1,
+            },
+        }
+    ]
+
+    assert "Successfully processed 2 S3 objects" in caplog.messages
