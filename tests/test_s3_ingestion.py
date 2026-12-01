@@ -367,3 +367,77 @@ def test_lambda_handler_logs_aggregated_statistics(
     ]
 
     assert "Successfully processed 2 S3 objects" in caplog.messages
+
+def test_lambda_handler_logs_empty_ingestion(
+    monkeypatch,
+    caplog,
+):
+    client = FakeS3({})
+
+    monkeypatch.setitem(
+        sys.modules,
+        "boto3",
+        SimpleNamespace(client=lambda service: client),
+    )
+
+    with caplog.at_level("INFO", logger="lambda_handler"):
+        result = lambda_handler(
+            make_event(),
+            None,
+        )
+
+    assert result == {
+        "processed_objects": 0,
+        "results": [],
+    }
+
+    assert client.calls == []
+
+    assert extract_ingestion_summaries(caplog) == [
+        {
+            "event": "ingestion_completed",
+            "processed_objects": 0,
+            "documents": {
+                "total": 0,
+                "unique": 0,
+                "duplicates": 0,
+            },
+        }
+    ]
+
+def test_lambda_handler_does_not_log_success_on_failure(
+    monkeypatch,
+    caplog,
+):
+    client = FakeS3({
+        "incoming/valid.json": (
+            b'[{"title":"RAG","content":"one"}]'
+        ),
+        "incoming/broken.json": b"{invalid",
+    })
+
+    monkeypatch.setitem(
+        sys.modules,
+        "boto3",
+        SimpleNamespace(client=lambda service: client),
+    )
+
+    with caplog.at_level("INFO", logger="lambda_handler"):
+        with pytest.raises(json.JSONDecodeError):
+            lambda_handler(
+                make_event(
+                    "incoming/valid.json",
+                    "incoming/broken.json",
+                ),
+                None,
+            )
+
+    assert extract_ingestion_summaries(caplog) == []
+
+    assert not any(
+        message.startswith("Successfully processed")
+        for message in caplog.messages
+    )
+
+    assert len(client.calls) == 2
+    assert all(body.closed for body in client.bodies)
