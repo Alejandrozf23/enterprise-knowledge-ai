@@ -288,3 +288,40 @@ El uso futuro de servicios como DynamoDB, SQS, EventBridge, Bedrock o Step Funct
 ---
 
 **Principio del proyecto:** documentar únicamente capacidades implementadas y comportamientos comprobados. La evolución hacia GenAI/RAG se basará en incrementos pequeños, tests, seguridad, trazabilidad y despliegues reproducibles.
+
+### Ingestion Observability
+
+The AWS Lambda ingestion handler emits an ingestion summary containing aggregated document-processing statistics for each successfully completed invocation.
+
+The summary includes:
+
+- Number of processed S3 objects.
+- Total documents processed.
+- Unique documents within individual input batches.
+- Duplicate documents detected within individual input batches.
+
+Example log output:
+
+```json
+{
+  "event": "ingestion_completed",
+  "processed_objects": 2,
+  "documents": {
+    "total": 5,
+    "unique": 4,
+    "duplicates": 1
+  }
+}
+```
+
+Statistics are aggregated across processed objects. Global cross-object deduplication and persistent idempotency are not yet implemented.
+
+Automated observability tests verify:
+
+- Aggregation across multiple JSON and JSONL objects.
+- Empty ingestion events.
+- Exception propagation without misleading success logs.
+
+The project currently has 137 passing automated tests, including 23 S3 ingestion tests.
+
+The initial AWS ingestion pipeline has been validated with real JSON and JSONL uploads. Cloud validation of the enhanced ingestion summary remains pending.
