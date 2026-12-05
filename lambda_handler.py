@@ -1,5 +1,6 @@
 import logging
 import json
+import os
 
 from s3_ingestion import process_s3_event
 
@@ -22,6 +23,7 @@ def lambda_handler(event, context):
     report = process_s3_event(
         event,
         s3_client,
+        persist_results=os.environ.get("PERSIST_RESULTS", "false").lower() == "true",
     )
 
     logger.info(

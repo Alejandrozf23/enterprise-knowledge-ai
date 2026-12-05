@@ -14,6 +14,8 @@ FILES = (
     "s3_ingestion.py",
     "lambda_handler.py",
     "requirements.txt",
+    "document_identity.py",
+    "document_persistence.py",
 )
 
 
