@@ -26,6 +26,9 @@ Resources:
       MemorySize: 256
       Timeout: 30
       Role: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/eka-lambda-ingestion-dev"
+      Environment:
+        Variables:
+          PERSIST_RESULTS: "true"
 
       Events:
         JsonCreated:
