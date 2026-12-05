@@ -325,3 +325,29 @@ Automated observability tests verify:
 The project currently has 137 passing automated tests, including 23 S3 ingestion tests.
 
 The initial AWS ingestion pipeline has been validated with real JSON and JSONL uploads. Cloud validation of the enhanced ingestion summary remains pending.
+
+
+### Document Persistence and Deterministic Identity
+
+The ingestion pipeline supports optional persistence of normalized documents and chunks as versioned JSON artifacts in Amazon S3.
+
+Key capabilities:
+
+- Deterministic SHA-256 document identifiers.
+- Stable chunk identifiers derived from document identity, chunk position, and content.
+- Reuse of the existing document normalization and chunking modules.
+- UTF-8 JSON serialization.
+- Source metadata and ingestion statistics.
+- Encrypted S3 writes under the `processed/` prefix.
+- Feature flag controlled through `PERSIST_RESULTS`.
+- Automated tests using simulated S3 clients.
+
+The current persistence schema uses version 1 and a fixed chunking strategy of 100 words with a 20-word overlap.
+
+Persistence is disabled by default. AWS activation and cloud validation are pending.
+
+Deterministic output keys allow repeat processing to overwrite the corresponding source artifact. Persistent idempotency, concurrency control, and event ordering protection are planned for a subsequent increment.
+
+### AWS Observability
+
+The ingestion summary introduced in P7.5 has been successfully deployed and validated in AWS CloudWatch using a synthetic batch containing duplicate documents.
