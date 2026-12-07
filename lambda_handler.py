@@ -24,6 +24,7 @@ def lambda_handler(event, context):
         event,
         s3_client,
         persist_results=os.environ.get("PERSIST_RESULTS", "false").lower() == "true",
+        immutable_results=os.environ.get("IMMUTABLE_RESULTS", "false").lower() == "true",
     )
 
     logger.info(
@@ -52,5 +53,11 @@ def lambda_handler(event, context):
             sort_keys=True,
         ),
     )
+
+    if any("persistence_status" in item for item in report["results"]):
+        counts = {"written": 0, "already_exists": 0}
+        for item in report["results"]:
+            counts[item["persistence_status"]] += 1
+        logger.info("persistence_summary %s", json.dumps(counts, sort_keys=True))
 
     return report
