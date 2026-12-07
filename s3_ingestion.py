@@ -9,7 +9,7 @@ from document_ingestion import (
 )
 
 
-from document_persistence import persist_s3_batch
+from document_persistence import persist_s3_batch, persist_immutable_batch
 
 
 MAX_OBJECT_BYTES = 5 * 1024 * 1024
@@ -123,12 +123,18 @@ def process_s3_event(
     *,
     reject_duplicates=False,
     persist_results=False,
+    immutable_results=False,
 ):
     if type(reject_duplicates) is not bool:
         raise TypeError("reject_duplicates must be bool")
 
     if type(persist_results) is not bool:
         raise TypeError("persist_results must be bool")
+
+    if type(immutable_results) is not bool:
+        raise TypeError("immutable_results must be bool")
+    if immutable_results and not persist_results:
+        raise ValueError("immutable_results requires persist_results")
 
     objects = extract_s3_objects(event)
     results = []
@@ -146,7 +152,11 @@ def process_s3_event(
             "key": item["key"],
             "stats": report["stats"],
         }
-        if persist_results:
+        if immutable_results:
+            result["output_key"], result["persistence_status"] = persist_immutable_batch(
+                s3_client, item["bucket"], item["key"], report
+            )
+        elif persist_results:
             result["output_key"] = persist_s3_batch(
                 s3_client, item["bucket"], item["key"], report
             )
