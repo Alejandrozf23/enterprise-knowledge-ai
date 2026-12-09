@@ -29,6 +29,7 @@ Resources:
       Environment:
         Variables:
           PERSIST_RESULTS: "true"
+          IMMUTABLE_RESULTS: "true"
 
       Events:
         JsonCreated:

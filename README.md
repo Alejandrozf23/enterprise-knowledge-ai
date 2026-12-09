@@ -351,3 +351,12 @@ Deterministic output keys allow repeat processing to overwrite the corresponding
 ### AWS Observability
 
 The ingestion summary introduced in P7.5 has been successfully deployed and validated in AWS CloudWatch using a synthetic batch containing duplicate documents.
+
+### AWS Immutable persistence
+Immutable persistence has been deployed and validated in AWS using three controlled S3 ingestion operations: initial content, repeated content, and modified content under the same source key.
+
+The validation confirmed conditional write behavior, duplicate artifact detection, preservation of distinct content-addressed artifacts, and SHA-256 integrity verification.
+
+The project provides artifact-level write idempotency, not exactly-once execution or source-event ordering guarantees.
+
+The project currently contains 165 passing automated tests, with continuous integration on Python 3.12 and 3.13.
