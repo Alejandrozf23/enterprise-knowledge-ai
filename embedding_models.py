@@ -1,4 +1,3 @@
-"""Immutable vector record with explicit embedding-space metadata."""
 from dataclasses import dataclass
 from vector_math import validate_vector
 
