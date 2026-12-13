@@ -1,0 +1,131 @@
+{
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:l2:float32:max128",
+  "dimensions": 384,
+  "documents": {
+    "s3": "Amazon S3 provides durable object storage.",
+    "lambda": "AWS Lambda executes functions in response to events.",
+    "iam": "IAM manages users, roles and access permissions.",
+    "python": "Python supports object-oriented programming.",
+    "football": "Football is a popular international sport."
+  },
+  "query_count": 4,
+  "hit_rate_at_1": 0.75,
+  "hit_rate_at_3": 1.0,
+  "mrr": 0.8333333333333334,
+  "results": [
+    {
+      "query": "¿Cómo almacenar documentos en la nube?",
+      "expected": "s3",
+      "rank": 1,
+      "ranking": [
+        {
+          "id": "s3",
+          "score": 0.37431863933659687
+        },
+        {
+          "id": "iam",
+          "score": 0.08720959913357729
+        },
+        {
+          "id": "lambda",
+          "score": 0.08131181136359922
+        },
+        {
+          "id": "python",
+          "score": 0.06188850254462427
+        },
+        {
+          "id": "football",
+          "score": -0.13300496377860993
+        }
+      ]
+    },
+    {
+      "query": "¿Cómo ejecutar código sin administrar servidores?",
+      "expected": "lambda",
+      "rank": 3,
+      "ranking": [
+        {
+          "id": "iam",
+          "score": 0.3292982437878571
+        },
+        {
+          "id": "python",
+          "score": 0.2081627189517683
+        },
+        {
+          "id": "lambda",
+          "score": 0.20280290228480458
+        },
+        {
+          "id": "football",
+          "score": 0.009915780763879029
+        },
+        {
+          "id": "s3",
+          "score": -0.0644228538646443
+        }
+      ]
+    },
+    {
+      "query": "¿Cómo controlar los permisos de acceso?",
+      "expected": "iam",
+      "rank": 1,
+      "ranking": [
+        {
+          "id": "iam",
+          "score": 0.5387114447715583
+        },
+        {
+          "id": "s3",
+          "score": 0.1552457523585708
+        },
+        {
+          "id": "lambda",
+          "score": 0.023081389471954327
+        },
+        {
+          "id": "python",
+          "score": 0.022003164991594885
+        },
+        {
+          "id": "football",
+          "score": -0.047440043665787766
+        }
+      ]
+    },
+    {
+      "query": "¿Qué lenguaje permite programación orientada a objetos?",
+      "expected": "python",
+      "rank": 1,
+      "ranking": [
+        {
+          "id": "python",
+          "score": 0.7226259253651358
+        },
+        {
+          "id": "iam",
+          "score": 0.2635742965833415
+        },
+        {
+          "id": "lambda",
+          "score": 0.2587226368415298
+        },
+        {
+          "id": "s3",
+          "score": 0.22386599047013925
+        },
+        {
+          "id": "football",
+          "score": 0.18009233806044678
+        }
+      ]
+    }
+  ],
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1"
+  },
+  "max_seq_length": 128
+}

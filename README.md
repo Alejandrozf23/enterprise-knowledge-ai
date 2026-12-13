@@ -360,3 +360,22 @@ The validation confirmed conditional write behavior, duplicate artifact detectio
 The project provides artifact-level write idempotency, not exactly-once execution or source-event ordering guarantees.
 
 The project currently contains 165 passing automated tests, with continuous integration on Python 3.12 and 3.13.
+
+
+### Local Neural Embeddings and Semantic Evaluation
+
+The project integrates a multilingual Sentence Transformer through its provider-independent embedding architecture.
+
+- Model: paraphrase-multilingual-MiniLM-L12-v2.
+- 384-dimensional embeddings.
+- CPU-based local inference.
+- Explicit model revision and embedding configuration.
+- Token-length validation to prevent silent truncation.
+- Optional inference dependencies isolated from the ingestion runtime.
+- Reproducible bilingual semantic retrieval benchmark.
+- Hit Rate@1, Hit Rate@3 and Mean Reciprocal Rank evaluation.
+- Unit testing without downloading neural models during CI.
+
+The evaluation uses Spanish queries and English technical documents as an initial cross-lingual retrieval smoke benchmark. Its small dataset is not intended to establish general retrieval accuracy.
+
+The primary objective is to demonstrate practical GenAI engineering competencies, including model integration, architecture, reproducibility and semantic evaluation.

@@ -34,3 +34,6 @@ Thumbs.db
 /.aws-sam/
 /build/
 /smoke.json
+
+# EMBEDDING
+embedding_lab.py
