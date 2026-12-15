@@ -379,3 +379,23 @@ The project integrates a multilingual Sentence Transformer through its provider-
 The evaluation uses Spanish queries and English technical documents as an initial cross-lingual retrieval smoke benchmark. Its small dataset is not intended to establish general retrieval accuracy.
 
 The primary objective is to demonstrate practical GenAI engineering competencies, including model integration, architecture, reproducibility and semantic evaluation.
+
+### Managed Embeddings with Amazon Bedrock
+
+The project integrates Amazon Titan Text Embeddings V2 through the existing provider-independent architecture.
+
+Key engineering capabilities:
+
+- Managed neural inference using the Bedrock Runtime API.
+- Configurable embedding dimensions.
+- Dependency injection and isolated unit testing.
+- Explicit request budgets and controlled inference execution.
+- Input and response validation.
+- Token consumption and request latency tracking.
+- Estimated inference costs.
+- Reproducible comparison against the local multilingual embedding baseline.
+- Least-privilege AWS IAM authorization.
+
+The benchmark evaluates both providers using the same bilingual retrieval dataset.
+
+Embedding spaces remain isolated by model identity and configuration. Vector persistence, indexing, and embedding caching will be introduced in subsequent increments.
