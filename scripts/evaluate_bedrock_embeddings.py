@@ -9,7 +9,7 @@ from scripts.evaluate_embeddings import evaluate, DOCUMENTS, QUERIES
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true', help='explicitly enable billable inference')
-    parser.add_argument('--output', type=Path, default=Path('reports/p83_bedrock_embeddings.json'))
+    parser.add_argument('--output', type=Path, default=Path('reports/bedrock_embeddings.json'))
     args = parser.parse_args()
     if not args.run:
         parser.error('use --run to authorize nine billable calls')

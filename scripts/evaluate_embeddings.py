@@ -47,7 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--revision', required=True)
     parser.add_argument('--offline', action='store_true')
-    parser.add_argument('--output', type=Path, default=Path('reports/p82_embeddings.json'))
+    parser.add_argument('--output', type=Path, default=Path('reports/embeddings.json'))
     args = parser.parse_args()
     provider = LocalEmbeddingProvider(revision=args.revision, local_files_only=args.offline)
     report = evaluate(provider)
