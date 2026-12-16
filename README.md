@@ -399,3 +399,25 @@ Key engineering capabilities:
 The benchmark evaluates both providers using the same bilingual retrieval dataset.
 
 Embedding spaces remain isolated by model identity and configuration. Vector persistence, indexing, and embedding caching will be introduced in subsequent increments.
+
+### Relational Data Persistence Foundation
+
+The project introduces PostgreSQL as the relational persistence layer for its GenAI knowledge pipeline.
+
+Key capabilities:
+
+- Reproducible local PostgreSQL 17 environment using Docker Compose.
+- Persistent database storage through Docker volumes.
+- Local-only database network exposure.
+- Relational modeling of documents, chunks, and embedding model metadata.
+- Primary keys, foreign keys, unique constraints, and check constraints.
+- Transaction management and rollback validation.
+- SQL joins, aggregations, filtering, and grouping.
+- Reproducible schema initialization and demonstration datasets.
+- Automated SQL constraint validation.
+
+Amazon S3 remains the object storage layer, while PostgreSQL provides structured persistence and relational integrity.
+
+The database foundation prepares the project for Python repository integration, pgvector storage, semantic retrieval, and embedding caching.
+
+Cloud database deployment using Amazon RDS is deferred until the local architecture has been implemented and validated.
