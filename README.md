@@ -421,3 +421,27 @@ Amazon S3 remains the object storage layer, while PostgreSQL provides structured
 The database foundation prepares the project for Python repository integration, pgvector storage, semantic retrieval, and embedding caching.
 
 Cloud database deployment using Amazon RDS is deferred until the local architecture has been implemented and validated.
+
+### Transactional PostgreSQL Persistence
+
+The project integrates its document processing pipeline with PostgreSQL through a repository-based persistence architecture.
+
+Key capabilities:
+
+- PostgreSQL connectivity using psycopg 3.
+- Externalized database connection configuration.
+- Least-privilege application database roles.
+- Repository contracts and dependency injection.
+- Parameterized SQL queries.
+- Deterministic document and chunk identity validation.
+- Transactional artifact persistence.
+- Idempotent inserts and explicit conflict detection.
+- Rollback on persistence failures.
+- Independent unit and PostgreSQL integration testing.
+- Automated database validation through GitHub Actions.
+
+The persistence layer reuses the immutable document artifacts introduced during the AWS Serverless Engineering phase.
+
+PostgreSQL integration tests run against an isolated database service in CI, independently from the standard Python test matrix.
+
+Vector persistence, embedding caching, and semantic retrieval will be introduced in subsequent increments.
