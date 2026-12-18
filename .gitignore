@@ -38,3 +38,4 @@ Thumbs.db
 # EMBEDDING
 embedding_lab.py
 database_lab.py
+vector_lab.py

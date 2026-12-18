@@ -1,0 +1,32 @@
+name: ANN benchmark integration
+on: [push, pull_request]
+jobs:
+  ann:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: eka_dev
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: eka
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eka_dev -d eka"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      EKA_ANN_TEST_DSN: postgresql://eka_dev:ci_only_password@127.0.0.1:5432/eka
+      PGPASSWORD: ci_only_password
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest -r requirements-db.txt
+      - run: |
+          psql -h 127.0.0.1 -U eka_dev -d eka -v ON_ERROR_STOP=1 -c "CREATE EXTENSION vector"
+          psql -h 127.0.0.1 -U eka_dev -d eka -v ON_ERROR_STOP=1 -f sql/009_ann_benchmark_setup.sql
+      - run: python -m pytest -q tests/test_ann_metrics.py tests/test_ann_benchmark.py tests/test_ann_integration.py

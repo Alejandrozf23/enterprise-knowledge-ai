@@ -468,3 +468,30 @@ The retrieval benchmark reuses the multilingual MiniLM model and bilingual evalu
 Exact nearest-neighbor search establishes the baseline for subsequent HNSW and IVFFlat approximate search experiments.
 
 The implementation runs locally without additional AWS inference or managed database costs.
+
+### Approximate Nearest Neighbor Benchmarking
+
+The project introduces a reproducible vector search benchmarking framework for PostgreSQL and pgvector.
+
+The benchmark compares exact nearest-neighbor search against HNSW and IVFFlat indexes using a controlled synthetic dataset of 20,000 vectors with 384 dimensions and 30 query vectors.
+
+Engineering capabilities:
+
+- Exact nearest-neighbor ground truth.
+- HNSW and IVFFlat index construction.
+- Configurable search parameters.
+- Recall@K evaluation.
+- Nearest-rank latency percentiles.
+- Query speedup measurement.
+- Index construction time and storage measurement.
+- Automated execution plan verification.
+- Dataset integrity and uniqueness validation.
+- Transactional isolation of experimental indexes.
+- Reproducible JSON benchmark reports.
+- Automated unit and database integration testing.
+
+The benchmark evaluates retrieval infrastructure independently from neural embedding quality.
+
+Synthetic vectors are used to avoid additional cloud inference costs. Benchmark results inform index selection without prematurely replacing the existing exact retrieval implementation.
+
+Actual performance depends on vector distribution, database configuration, hardware, workload, and concurrency.
