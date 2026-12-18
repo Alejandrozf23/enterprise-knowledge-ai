@@ -1,0 +1,158 @@
+{
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:l2:float32:max128",
+  "dimensions": 384,
+  "pgvector_extension": "1.0.0",
+  "documents": {
+    "s3": "Amazon S3 provides durable object storage.",
+    "lambda": "AWS Lambda executes functions in response to events.",
+    "iam": "IAM manages users, roles and access permissions.",
+    "python": "Python supports object-oriented programming.",
+    "football": "Football is a popular international sport."
+  },
+  "query_count": 4,
+  "hit_rate_at_1": 0.75,
+  "hit_rate_at_3": 1.0,
+  "mrr": 0.8333333333333334,
+  "results": [
+    {
+      "query": "¿Cómo almacenar documentos en la nube?",
+      "expected": "s3",
+      "rank": 1,
+      "ranking": [
+        {
+          "id": "s3",
+          "chunk_id": "1decec31cf5832384b324954c0af4a7138a05da87c719649ff68f8a7fd6c99e6",
+          "score": 0.3743185885453726
+        },
+        {
+          "id": "iam",
+          "chunk_id": "a6517761dc6272d58e96ea36314f5b2f530a2a3e97c02342eaac13244d758b95",
+          "score": 0.08720959428434505
+        },
+        {
+          "id": "lambda",
+          "chunk_id": "634e3630157b6e6c5acf60f19d96aa68fc5a15edab739da8568391fe308ad140",
+          "score": 0.08131180739787702
+        },
+        {
+          "id": "python",
+          "chunk_id": "5f02b815a8e2dcdcd583cf446ba7d503ab701481d68868a64a938b18c412ed1c",
+          "score": 0.06188850484627473
+        },
+        {
+          "id": "football",
+          "chunk_id": "8035476c0d84de4cf80ed955e8979d9824d17d1298aba29215e1480609b27ce5",
+          "score": -0.13300496244371485
+        }
+      ],
+      "max_score_error": 5.0791224281976355e-08,
+      "python_ranking_match": true,
+      "repository_latency_ms": 49.20119998860173
+    },
+    {
+      "query": "¿Cómo ejecutar código sin administrar servidores?",
+      "expected": "lambda",
+      "rank": 3,
+      "ranking": [
+        {
+          "id": "iam",
+          "chunk_id": "a6517761dc6272d58e96ea36314f5b2f530a2a3e97c02342eaac13244d758b95",
+          "score": 0.3292982676416121
+        },
+        {
+          "id": "python",
+          "chunk_id": "5f02b815a8e2dcdcd583cf446ba7d503ab701481d68868a64a938b18c412ed1c",
+          "score": 0.2081627311755041
+        },
+        {
+          "id": "lambda",
+          "chunk_id": "634e3630157b6e6c5acf60f19d96aa68fc5a15edab739da8568391fe308ad140",
+          "score": 0.20280292025795899
+        },
+        {
+          "id": "football",
+          "chunk_id": "8035476c0d84de4cf80ed955e8979d9824d17d1298aba29215e1480609b27ce5",
+          "score": 0.009915784296863794
+        },
+        {
+          "id": "s3",
+          "chunk_id": "1decec31cf5832384b324954c0af4a7138a05da87c719649ff68f8a7fd6c99e6",
+          "score": -0.0644228535202569
+        }
+      ],
+      "max_score_error": 2.385375497127029e-08,
+      "python_ranking_match": true,
+      "repository_latency_ms": 41.3704999955371
+    },
+    {
+      "query": "¿Cómo controlar los permisos de acceso?",
+      "expected": "iam",
+      "rank": 1,
+      "ranking": [
+        {
+          "id": "iam",
+          "chunk_id": "a6517761dc6272d58e96ea36314f5b2f530a2a3e97c02342eaac13244d758b95",
+          "score": 0.5387114607519792
+        },
+        {
+          "id": "s3",
+          "chunk_id": "1decec31cf5832384b324954c0af4a7138a05da87c719649ff68f8a7fd6c99e6",
+          "score": 0.155245774275925
+        },
+        {
+          "id": "lambda",
+          "chunk_id": "634e3630157b6e6c5acf60f19d96aa68fc5a15edab739da8568391fe308ad140",
+          "score": 0.023081384599208943
+        },
+        {
+          "id": "python",
+          "chunk_id": "5f02b815a8e2dcdcd583cf446ba7d503ab701481d68868a64a938b18c412ed1c",
+          "score": 0.02200316210109965
+        },
+        {
+          "id": "football",
+          "chunk_id": "8035476c0d84de4cf80ed955e8979d9824d17d1298aba29215e1480609b27ce5",
+          "score": -0.04744004368424681
+        }
+      ],
+      "max_score_error": 2.1917354209310957e-08,
+      "python_ranking_match": true,
+      "repository_latency_ms": 37.08340000594035
+    },
+    {
+      "query": "¿Qué lenguaje permite programación orientada a objetos?",
+      "expected": "python",
+      "rank": 1,
+      "ranking": [
+        {
+          "id": "python",
+          "chunk_id": "5f02b815a8e2dcdcd583cf446ba7d503ab701481d68868a64a938b18c412ed1c",
+          "score": 0.7226258731670941
+        },
+        {
+          "id": "iam",
+          "chunk_id": "a6517761dc6272d58e96ea36314f5b2f530a2a3e97c02342eaac13244d758b95",
+          "score": 0.26357428024930607
+        },
+        {
+          "id": "lambda",
+          "chunk_id": "634e3630157b6e6c5acf60f19d96aa68fc5a15edab739da8568391fe308ad140",
+          "score": 0.25872262541286384
+        },
+        {
+          "id": "s3",
+          "chunk_id": "1decec31cf5832384b324954c0af4a7138a05da87c719649ff68f8a7fd6c99e6",
+          "score": 0.22386598275494407
+        },
+        {
+          "id": "football",
+          "chunk_id": "8035476c0d84de4cf80ed955e8979d9824d17d1298aba29215e1480609b27ce5",
+          "score": 0.18009232521332286
+        }
+      ],
+      "max_score_error": 5.2198041666784434e-08,
+      "python_ranking_match": true,
+      "repository_latency_ms": 39.120900008128956
+    }
+  ]
+}

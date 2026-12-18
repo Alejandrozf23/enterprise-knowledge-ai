@@ -445,3 +445,26 @@ The persistence layer reuses the immutable document artifacts introduced during 
 PostgreSQL integration tests run against an isolated database service in CI, independently from the standard Python test matrix.
 
 Vector persistence, embedding caching, and semantic retrieval will be introduced in subsequent increments.
+
+### Vector Persistence and Exact Semantic Retrieval
+
+The project extends its PostgreSQL persistence architecture with pgvector, enabling persistent neural embeddings and exact semantic retrieval.
+
+Key engineering capabilities:
+
+- Multi-model vector storage with variable dimensions.
+- Composite embedding identity using chunk and model identifiers.
+- Database-enforced dimensional and referential integrity.
+- Float32 vector validation and normalization checks.
+- Immutable, idempotent embedding persistence.
+- Explicit model-space isolation.
+- Parameterized cosine-distance Top-K retrieval.
+- Deterministic ranking and document metadata recovery.
+- Reproducible comparison between Python and PostgreSQL retrieval.
+- Automated vector constraint and database integration testing.
+
+The retrieval benchmark reuses the multilingual MiniLM model and bilingual evaluation corpus introduced during the embedding engineering phase.
+
+Exact nearest-neighbor search establishes the baseline for subsequent HNSW and IVFFlat approximate search experiments.
+
+The implementation runs locally without additional AWS inference or managed database costs.

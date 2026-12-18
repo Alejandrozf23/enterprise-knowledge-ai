@@ -21,8 +21,8 @@ jobs:
       EKA_DB_INTEGRATION: '1'
       EKA_DB_PASSWORD: ci-app-only
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install pytest boto3 -r requirements-db.txt
@@ -34,4 +34,6 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/005_application_permissions.sql
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 -c "ALTER ROLE eka_app PASSWORD 'ci-app-only';"
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/004_validate_constraints.sql
-      - run: python -m pytest tests/test_document_repository.py tests/test_postgres_integration.py -q
+          docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/006_vector_schema.sql
+          docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/008_validate_vector_constraints.sql
+      - run: python -m pytest tests/test_document_repository.py tests/test_postgres_integration.py tests/test_embedding_repository.py tests/test_pgvector_integration.py -q
