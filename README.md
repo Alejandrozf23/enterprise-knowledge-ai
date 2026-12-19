@@ -495,3 +495,29 @@ The benchmark evaluates retrieval infrastructure independently from neural embed
 Synthetic vectors are used to avoid additional cloud inference costs. Benchmark results inform index selection without prematurely replacing the existing exact retrieval implementation.
 
 Actual performance depends on vector distribution, database configuration, hardware, workload, and concurrency.
+
+### Distributed Embedding Cache and Concurrency Control
+
+The project introduces a persistent PostgreSQL-backed embedding cache that extends the existing embedding provider abstraction through the Decorator Pattern.
+
+Key engineering capabilities:
+
+- Content-addressable cache identity using SHA-256.
+- Model-aware and scope-aware embedding reuse.
+- Atomic work claims using PostgreSQL conditional writes.
+- Lease expiration and abandoned work recovery.
+- Generation-based fencing tokens.
+- Protection against stale worker publication.
+- Bounded retry and polling policies with jitter.
+- Batch deduplication with output order preservation.
+- Short database transactions separated from external inference.
+- Concurrent cache validation and reproducible performance reports.
+- Automated unit, SQL constraint, and PostgreSQL integration testing.
+
+The implementation reduces redundant inference requests while preserving model compatibility and document provenance.
+
+It explicitly distinguishes idempotent persistence from exactly-once external inference guarantees.
+
+The concurrency benchmark uses a simulated embedding provider without additional AWS inference costs.
+
+See [Embedding Cache Architecture](docs/embedding_cache.md) for implementation details, guarantees, limitations, and local validation instructions.
