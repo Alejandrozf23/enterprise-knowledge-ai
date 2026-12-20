@@ -53,11 +53,9 @@ class DocumentPipeline:
         self.document_repository.save_artifact(artifact)
 
         records = embed_artifact(
-            documents,
-            chunks,
+            artifact,
             self.provider,
-            self.model,
-            batch_size=batch_size,
+             batch_size=batch_size
         )
         self.embedding_repository.save(self.model, records)
 
