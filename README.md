@@ -521,3 +521,28 @@ It explicitly distinguishes idempotent persistence from exactly-once external in
 The concurrency benchmark uses a simulated embedding provider without additional AWS inference costs.
 
 See [Embedding Cache Architecture](docs/embedding_cache.md) for implementation details, guarantees, limitations, and local validation instructions.
+
+### End-to-End Document-to-Vector Pipeline
+
+The project integrates document processing, persistent embedding caching, neural inference, relational persistence, and exact vector retrieval through a dependency-injected pipeline orchestrator.
+
+Engineering capabilities:
+
+- Versioned document artifact validation.
+- SHA-256 artifact identity compatible with immutable S3 persistence.
+- Document and chunk identity preservation.
+- Persistent artifact-to-document lineage.
+- Independent execution identifiers and audit history.
+- Model-aware embedding reuse.
+- Short, independent database transactions.
+- Partial failure recovery through safe replay.
+- Stage-level execution timing.
+- Idempotent document and embedding persistence.
+- Multi-model vector isolation.
+- End-to-end validation with simulated and local neural embedding providers.
+
+The pipeline explicitly distinguishes successful persistence from exactly-once external inference guarantees.
+
+The integration benchmark demonstrates recovery after an injected vector persistence failure without repeating previously cached inference operations.
+
+See [Document Pipeline Architecture](docs/document_pipeline.md) for implementation details, recovery guarantees, validation instructions, and known limitations.

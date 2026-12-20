@@ -1,0 +1,161 @@
+{
+  "experiments": [
+    {
+      "provider": "synthetic",
+      "model_id": "synthetic/p96:v1:3",
+      "first": {
+        "model_id": "synthetic/p96:v1:3",
+        "document_count": 3,
+        "chunk_count": 3,
+        "embedding_count": 3,
+        "duration_ms": 225.81950001767837,
+        "artifact_id": "3f82bec95fbb4878a65b197887ebc8578ad9382be368bb37eef4b5e4ed104d59",
+        "run_id": "7ed35b7e-b480-40fe-9f4d-bcfb77f4bd01",
+        "durations_ms": {
+          "validation": 0.2032000047620386,
+          "documents": 29.12990000913851,
+          "lineage": 20.82390000578016,
+          "embeddings": 49.622799997450784,
+          "vector_persistence": 79.88589999149553
+        }
+      },
+      "replay": {
+        "model_id": "synthetic/p96:v1:3",
+        "document_count": 3,
+        "chunk_count": 3,
+        "embedding_count": 3,
+        "duration_ms": 186.8679000181146,
+        "artifact_id": "3f82bec95fbb4878a65b197887ebc8578ad9382be368bb37eef4b5e4ed104d59",
+        "run_id": "67be95e8-d509-4240-9ccb-5e8f9b5ebfac",
+        "durations_ms": {
+          "validation": 0.19200000679120421,
+          "documents": 30.611099995439872,
+          "lineage": 20.825099985813722,
+          "embeddings": 43.50090000662021,
+          "vector_persistence": 44.5330000075046
+        }
+      },
+      "indexing_provider_calls": 2,
+      "indexing_provider_texts": 2,
+      "recovery_provider_calls": 0,
+      "replay_provider_calls": 0,
+      "ready_rows": 2,
+      "lineage_links": 3,
+      "stored_embeddings": 3,
+      "run_states": [
+        [
+          "COMPLETED",
+          null,
+          2
+        ],
+        [
+          "FAILED",
+          "vector_persistence",
+          1
+        ]
+      ],
+      "self_query_passed": true,
+      "query": "Amazon S3 provides durable object storage.",
+      "query_provider_calls": 1,
+      "ranking": [
+        {
+          "chunk_id": "ee6cfae822f63ddd18f55f67b51f2b59760624901d6f3868a8bba5ebad1fbcf2",
+          "document_id": "44f80619729db471c7bcaab400527d4cd9b53b68437088db6f3a1d8297a4f946",
+          "title": "p96 bc8ce38a70e74ba0837a64ff3600e035 0",
+          "content": "Amazon S3 provides durable object storage.",
+          "similarity": 1.0
+        },
+        {
+          "chunk_id": "f5a144ae3c8b3d01a366a5ca9016e126441a50550e385cb69c01f558b47f3bdf",
+          "document_id": "85641211b4ac117457e9a66f2b7c69eae752cf5a9698a3969e7d0561eda0601f",
+          "title": "p96 bc8ce38a70e74ba0837a64ff3600e035 1",
+          "content": "Amazon S3 provides durable object storage.",
+          "similarity": 1.0
+        },
+        {
+          "chunk_id": "8ba00eab99a458e775084f41da7f22309e12d63e85b8848553075a1390d4db16",
+          "document_id": "f5a7aeb535f5fc2ae0e56fbdc0ec64482387df8601c066339663b02e5d5d1cff",
+          "title": "p96 bc8ce38a70e74ba0837a64ff3600e035 2",
+          "content": "IAM manages access permissions and roles.",
+          "similarity": 0.0
+        }
+      ]
+    },
+    {
+      "provider": "local",
+      "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:l2:float32:max128",
+      "first": {
+        "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:l2:float32:max128",
+        "document_count": 3,
+        "chunk_count": 3,
+        "embedding_count": 3,
+        "duration_ms": 381.3998000114225,
+        "artifact_id": "d5d9bd01e330c60d62e874fcec1c8421691db23ac33fcbbd37047b85635c602d",
+        "run_id": "9099b06f-b60d-4197-afe6-b2e7ee826334",
+        "durations_ms": {
+          "validation": 0.13100000796839595,
+          "documents": 34.80240001226775,
+          "lineage": 23.03899999242276,
+          "embeddings": 241.1971999972593,
+          "vector_persistence": 38.112200010800734
+        }
+      },
+      "replay": {
+        "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:l2:float32:max128",
+        "document_count": 3,
+        "chunk_count": 3,
+        "embedding_count": 3,
+        "duration_ms": 155.77429998666048,
+        "artifact_id": "d5d9bd01e330c60d62e874fcec1c8421691db23ac33fcbbd37047b85635c602d",
+        "run_id": "381dd8c6-d7e8-4e73-9e80-cac3bea3babc",
+        "durations_ms": {
+          "validation": 0.21329999435693026,
+          "documents": 24.987600016174838,
+          "lineage": 17.21770002041012,
+          "embeddings": 38.49509998690337,
+          "vector_persistence": 36.97809998993762
+        }
+      },
+      "indexing_provider_calls": 2,
+      "indexing_provider_texts": 2,
+      "recovery_provider_calls": null,
+      "replay_provider_calls": 0,
+      "ready_rows": 2,
+      "lineage_links": 3,
+      "stored_embeddings": 3,
+      "run_states": [
+        [
+          "COMPLETED",
+          null,
+          2
+        ]
+      ],
+      "self_query_passed": true,
+      "query": "¿Cómo almacenar objetos en la nube?",
+      "query_provider_calls": 1,
+      "ranking": [
+        {
+          "chunk_id": "0395e7cbbe5d8d43df77ca13aa2d6f37512177e15253f39fccbea5feaa01b8ff",
+          "document_id": "3f60abb5c28c92fb49671fced4a10d21903571f7563fa71e79b27836437bc8a8",
+          "title": "p96 19334e1c93ae41b999d49d14cee15f3a 0",
+          "content": "Amazon S3 provides durable object storage.",
+          "similarity": 0.41964439329306
+        },
+        {
+          "chunk_id": "a051beed2a1ecf4435356e04aac79ff764df10b9271b150a90eaff252b522732",
+          "document_id": "7a0107df591579cb2e8edad3fa686e8a9d79341186fdd15d82ea34b18e92cc28",
+          "title": "p96 19334e1c93ae41b999d49d14cee15f3a 1",
+          "content": "Amazon S3 provides durable object storage.",
+          "similarity": 0.41964439329306
+        },
+        {
+          "chunk_id": "59cf909f9f5a3be69cd89c7ee0baf9395a754f88f2a3b38a8c675dc4c68355b1",
+          "document_id": "06046f20665eee51d44d69bd437c66858e340b4b8354fae4979500dde2cbb990",
+          "title": "p96 19334e1c93ae41b999d49d14cee15f3a 2",
+          "content": "IAM manages access permissions and roles.",
+          "similarity": 0.07824233640684719
+        }
+      ]
+    }
+  ]
+}

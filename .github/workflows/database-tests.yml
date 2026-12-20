@@ -20,6 +20,7 @@ jobs:
     env:
       EKA_DB_INTEGRATION: '1'
       EKA_CACHE_INTEGRATION: '1'
+      EKA_PIPELINE_INTEGRATION: '1'
       EKA_DB_PASSWORD: ci-app-only
     steps:
       - uses: actions/checkout@v5
@@ -39,4 +40,6 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/008_validate_vector_constraints.sql
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/011_embedding_cache_schema.sql
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/012_validate_cache_constraints.sql
-      - run: python -m pytest tests/test_document_repository.py tests/test_postgres_integration.py tests/test_embedding_repository.py tests/test_pgvector_integration.py tests/test_embedding_cache.py tests/test_cached_embedding_provider.py tests/test_embedding_cache_integration.py -q
+          docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/013_pipeline_schema.sql
+          docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/014_validate_pipeline_constraints.sql
+      - run: python -m pytest tests/test_document_repository.py tests/test_postgres_integration.py tests/test_embedding_repository.py tests/test_pgvector_integration.py tests/test_embedding_cache.py tests/test_cached_embedding_provider.py tests/test_embedding_cache_integration.py tests/test_document_pipeline.py tests/test_pipeline_integration.py -q

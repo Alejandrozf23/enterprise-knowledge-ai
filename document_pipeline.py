@@ -1,8 +1,13 @@
 from dataclasses import dataclass
 from time import perf_counter
+import logging
+from uuid import uuid4
+from pipeline_models import validate_artifact
+from pipeline_repository import PipelineRepository
+
+logger = logging.getLogger(__name__)
 
 from document_embedding import embed_artifact
-from document_persistence_service import artifact_rows
 from document_repository import DocumentRepository
 from embedding_provider import EmbeddingProvider
 from embedding_repository import EmbeddingRepository, ModelSpec
@@ -15,6 +20,9 @@ class PipelineReport:
     chunk_count: int
     embedding_count: int
     duration_ms: float
+    artifact_id: str
+    run_id: str
+    durations_ms: dict
 
 
 class DocumentPipeline:
@@ -24,11 +32,14 @@ class DocumentPipeline:
         embedding_repository: EmbeddingRepository,
         provider: EmbeddingProvider,
         model: ModelSpec,
+        *,
+        audit: PipelineRepository | None = None,
     ):
         self.document_repository = document_repository
         self.embedding_repository = embedding_repository
         self.provider = provider
         self.model = model
+        self.audit = audit
 
     def process(
         self,
@@ -48,23 +59,53 @@ class DocumentPipeline:
         if self.provider.dimensions != self.model.dimensions:
             raise ValueError("Provider and model dimensions do not match")
 
-        documents, chunks = artifact_rows(artifact)
+        artifact_id, documents, chunks = validate_artifact(artifact)
+        run_id = uuid4()
+        durations = {"validation": (perf_counter() - started_at) * 1000}
+        if self.audit is not None:
+            self.audit.start(run_id, artifact_id, artifact, self.model)
 
-        self.document_repository.save_artifact(artifact)
-
-        records = embed_artifact(
-            artifact,
-            self.provider,
-             batch_size=batch_size
-        )
-        self.embedding_repository.save(self.model, records)
-
-        duration_ms = (perf_counter() - started_at) * 1000
-
+        stage = "documents"
+        stage_started = perf_counter()
+        try:
+            self.document_repository.save_artifact(artifact)
+            durations[stage] = (perf_counter() - stage_started) * 1000
+            stage = "lineage"
+            stage_started = perf_counter()
+            if self.audit is not None:
+                self.audit.link_documents(artifact_id, [row[0] for row in documents])
+            durations[stage] = (perf_counter() - stage_started) * 1000
+            stage = "embeddings"
+            stage_started = perf_counter()
+            records = embed_artifact(artifact, self.provider, batch_size=batch_size)
+            if len(records) != len(chunks):
+                raise ValueError("embedding coverage mismatch")
+            durations[stage] = (perf_counter() - stage_started) * 1000
+            stage = "vector_persistence"
+            stage_started = perf_counter()
+            self.embedding_repository.save(self.model, records)
+            durations[stage] = (perf_counter() - stage_started) * 1000
+        except Exception as exc:
+            durations[stage] = (perf_counter() - stage_started) * 1000
+            if self.audit is not None:
+                try:
+                    self.audit.finish(run_id, status="FAILED", failed_stage=stage,
+                                      error_type=type(exc).__name__, durations=durations)
+                except Exception:
+                    logger.warning("pipeline failure audit could not be persisted: run_id=%s", run_id)
+            raise
+        # A final audit failure is not a vector persistence failure. Propagate it;
+        # a later replay can reconcile already committed data.
+        if self.audit is not None:
+            self.audit.finish(run_id, status="COMPLETED", failed_stage=None,
+                              error_type=None, durations=durations)
         return PipelineReport(
             model_id=self.model.model_id,
             document_count=len(documents),
             chunk_count=len(chunks),
             embedding_count=len(records),
-            duration_ms=duration_ms,
+            duration_ms=(perf_counter() - started_at) * 1000,
+            artifact_id=artifact_id,
+            run_id=str(run_id),
+            durations_ms=durations,
         )
