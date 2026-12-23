@@ -35,9 +35,10 @@ Thumbs.db
 /build/
 /smoke.json
 
-# EMBEDDING
+# LABS
 embedding_lab.py
 database_lab.py
 vector_lab.py
 cache_race_lab.py
 pipeline_lab.py
+lexical_lab.py

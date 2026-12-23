@@ -546,3 +546,13 @@ The pipeline explicitly distinguishes successful persistence from exactly-once e
 The integration benchmark demonstrates recovery after an injected vector persistence failure without repeating previously cached inference operations.
 
 See [Document Pipeline Architecture](docs/document_pipeline.md) for implementation details, recovery guarantees, validation instructions, and known limitations.
+
+### Information Retrieval and Lexical Search
+
+The project implements a foundational lexical retrieval engine using an inverted index, technical identifier-aware tokenization, Boolean retrieval and deterministic term-frequency ranking.
+
+A versioned AWS knowledge corpus and manually labeled evaluation queries provide a reproducible baseline for comparing lexical, dense and hybrid retrieval strategies.
+
+Reusable evaluation metrics include Precision@K, Recall@K, Hit Rate@K, MRR and nDCG.
+
+See [Lexical Retrieval Architecture](docs/lexical_retrieval.md) for implementation details, evaluation instructions and known limitations.
