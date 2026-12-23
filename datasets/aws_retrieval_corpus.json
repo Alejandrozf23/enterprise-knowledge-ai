@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "documents": {
+    "D01": "Amazon S3 provides durable object storage using buckets.",
+    "D02": "IAM manages users roles policies and access permissions.",
+    "D03": "AWS Lambda executes code in response to events.",
+    "D04": "The s3:PutObject permission allows writing objects to an S3 bucket.",
+    "D05": "AccessDenied occurs when required IAM permissions are missing.",
+    "D06": "PostgreSQL supports relational data and transactions.",
+    "D07": "Amazon Bedrock provides foundation models for generating embeddings.",
+    "D08": "S3 supports server-side encryption using AES256.",
+    "D09": "HTTP 403 indicates forbidden access to a resource.",
+    "D10": "Conditional S3 writes use IfNoneMatch to prevent overwriting existing objects.",
+    "D11": "The s3:GetObject permission allows reading objects from S3.",
+    "D12": "The s3:DeleteObject permission allows deleting objects from S3.",
+    "D13": "CloudWatch collects Lambda logs and operational metrics.",
+    "D14": "AWS Budgets monitors costs and sends budget notifications.",
+    "D15": "The root user has unrestricted account permissions and should not be used for routine development.",
+    "D16": "Lambda execution roles provide temporary credentials and access permissions.",
+    "D17": "An HTTP 412 response indicates a failed precondition during a conditional request.",
+    "D18": "PostgreSQL pgvector supports vector similarity search and embedding persistence.",
+    "D19": "AWS CloudFormation manages infrastructure through declarative templates and change sets.",
+    "D20": "Idempotent processing prevents repeated events from producing duplicate logical effects."
+  }
+}

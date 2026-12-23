@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "queries": [
+    {
+      "query_id": "Q01",
+      "query": "s3:PutObject",
+      "category": "identifier",
+      "relevance": {"D04": 3}
+    },
+    {
+      "query_id": "Q02",
+      "query": "s3:GetObject",
+      "category": "identifier",
+      "relevance": {"D11": 3}
+    },
+    {
+      "query_id": "Q03",
+      "query": "HTTP 412",
+      "category": "identifier",
+      "relevance": {"D17": 3}
+    },
+    {
+      "query_id": "Q04",
+      "query": "IfNoneMatch",
+      "category": "identifier",
+      "relevance": {"D10": 3}
+    },
+    {
+      "query_id": "Q05",
+      "query": "IAM permissions",
+      "category": "lexical",
+      "relevance": {
+        "D02": 3,
+        "D05": 2,
+        "D16": 2
+      }
+    },
+    {
+      "query_id": "Q06",
+      "query": "Lambda logs metrics",
+      "category": "lexical",
+      "relevance": {"D13": 3}
+    },
+    {
+      "query_id": "Q07",
+      "query": "How can I monitor cloud spending?",
+      "category": "semantic",
+      "relevance": {"D14": 3}
+    },
+    {
+      "query_id": "Q08",
+      "query": "How can I avoid saving duplicate results?",
+      "category": "semantic",
+      "relevance": {
+        "D20": 3,
+        "D10": 2
+      }
+    },
+    {
+      "query_id": "Q09",
+      "query": "Cómo almacenar archivos en la nube",
+      "category": "multilingual",
+      "relevance": {"D01": 3}
+    },
+    {
+      "query_id": "Q10",
+      "query": "Cómo controlar los gastos de AWS",
+      "category": "multilingual",
+      "relevance": {"D14": 3}
+    },
+    {
+      "query_id": "Q11",
+      "query": "Which permission allows uploading files to S3?",
+      "category": "semantic",
+      "relevance": {"D04": 3}
+    },
+    {
+      "query_id": "Q12",
+      "query": "PostgreSQL vector similarity",
+      "category": "lexical",
+      "relevance": {"D18": 3}
+    }
+  ]
+}
