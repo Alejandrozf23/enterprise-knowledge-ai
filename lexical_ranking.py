@@ -121,7 +121,7 @@ class RankedLexicalIndex:
         query: str,
         *,
         top_k: int = 5,
-        k1: float = 1.5,
+        k1: float = 1.25,
         b: float = 0.75,
     ) -> list[RankedSearchHit]:
         _validate_top_k(top_k)
