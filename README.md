@@ -556,3 +556,13 @@ A versioned AWS knowledge corpus and manually labeled evaluation queries provide
 Reusable evaluation metrics include Precision@K, Recall@K, Hit Rate@K, MRR and nDCG.
 
 See [Lexical Retrieval Architecture](docs/lexical_retrieval.md) for implementation details, evaluation instructions and known limitations.
+
+### Advanced Lexical Retrieval
+
+Enterprise Knowledge AI supports TF-IDF, configurable BM25 and PostgreSQL Full-Text Search.
+
+PostgreSQL document chunks include automatically generated text search vectors and a GIN index for persistent lexical retrieval.
+
+A comparative benchmark evaluates TF, TF-IDF, BM25 and native PostgreSQL ranking functions against the same versioned AWS knowledge corpus.
+
+See [Advanced Lexical Retrieval](docs/lexical_ranking.md) for implementation details, benchmark instructions and architectural limitations.

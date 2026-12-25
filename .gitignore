@@ -42,3 +42,5 @@ vector_lab.py
 cache_race_lab.py
 pipeline_lab.py
 lexical_lab.py
+ranking_lab.py
+sql/fts_lab.sql

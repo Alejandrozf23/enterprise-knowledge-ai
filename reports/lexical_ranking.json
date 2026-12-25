@@ -1,0 +1,1796 @@
+{
+  "schema_version": 1,
+  "document_count": 20,
+  "query_count": 12,
+  "top_k": 5,
+  "dataset": {
+    "corpus": "aws_retrieval_corpus.json",
+    "queries": "aws_retrieval_queries.json"
+  },
+  "retrievers": {
+    "tf": {
+      "configuration": {
+        "tokenizer": "technical_v1",
+        "operator": "OR"
+      },
+      "overall": {
+        "precision": 0.2,
+        "recall": 0.7916666666666666,
+        "hit_rate": 0.8333333333333334,
+        "mrr": 0.7916666666666666,
+        "ndcg": 0.783172777950425
+      },
+      "by_category": {
+        "identifier": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "lexical": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.9933296596142235
+        },
+        "multilingual": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "hit_rate": 0.5,
+          "mrr": 0.25,
+          "ndcg": 0.31546487678572877
+        },
+        "semantic": {
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "hit_rate": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.5957182009969906
+        }
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "query": "s3:PutObject",
+          "category": "identifier",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "query": "s3:GetObject",
+          "category": "identifier",
+          "relevance": {
+            "D11": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D11",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "query": "HTTP 412",
+          "category": "identifier",
+          "relevance": {
+            "D17": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D17",
+              "score": 2.0
+            },
+            {
+              "document_id": "D09",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "query": "IfNoneMatch",
+          "category": "identifier",
+          "relevance": {
+            "D10": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D10",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "query": "IAM permissions",
+          "category": "lexical",
+          "relevance": {
+            "D02": 3,
+            "D05": 2,
+            "D16": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D02",
+              "score": 2.0
+            },
+            {
+              "document_id": "D05",
+              "score": 2.0
+            },
+            {
+              "document_id": "D15",
+              "score": 1.0
+            },
+            {
+              "document_id": "D16",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.6,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.9799889788426704
+        },
+        {
+          "query_id": "Q06",
+          "query": "Lambda logs metrics",
+          "category": "lexical",
+          "relevance": {
+            "D13": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D13",
+              "score": 3.0
+            },
+            {
+              "document_id": "D03",
+              "score": 1.0
+            },
+            {
+              "document_id": "D16",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "query": "How can I monitor cloud spending?",
+          "category": "semantic",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q08",
+          "query": "How can I avoid saving duplicate results?",
+          "category": "semantic",
+          "relevance": {
+            "D20": 3,
+            "D10": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D20",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 0.5,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.7871546029909718
+        },
+        {
+          "query_id": "Q09",
+          "query": "Cómo almacenar archivos en la nube",
+          "category": "multilingual",
+          "relevance": {
+            "D01": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q10",
+          "query": "Cómo controlar los gastos de AWS",
+          "category": "multilingual",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D03",
+              "score": 1.0
+            },
+            {
+              "document_id": "D14",
+              "score": 1.0
+            },
+            {
+              "document_id": "D19",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "query_id": "Q11",
+          "query": "Which permission allows uploading files to S3?",
+          "category": "semantic",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 4.0
+            },
+            {
+              "document_id": "D11",
+              "score": 3.0
+            },
+            {
+              "document_id": "D12",
+              "score": 3.0
+            },
+            {
+              "document_id": "D10",
+              "score": 2.0
+            },
+            {
+              "document_id": "D01",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q12",
+          "query": "PostgreSQL vector similarity",
+          "category": "lexical",
+          "relevance": {
+            "D18": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D18",
+              "score": 3.0
+            },
+            {
+              "document_id": "D06",
+              "score": 1.0
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      ]
+    },
+    "tfidf": {
+      "configuration": {
+        "idf": "smooth",
+        "operator": "OR"
+      },
+      "overall": {
+        "precision": 0.2,
+        "recall": 0.7916666666666666,
+        "hit_rate": 0.8333333333333334,
+        "mrr": 0.7916666666666666,
+        "ndcg": 0.783172777950425
+      },
+      "by_category": {
+        "identifier": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "lexical": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.9933296596142235
+        },
+        "multilingual": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "hit_rate": 0.5,
+          "mrr": 0.25,
+          "ndcg": 0.31546487678572877
+        },
+        "semantic": {
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "hit_rate": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.5957182009969906
+        }
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "query": "s3:PutObject",
+          "category": "identifier",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 3.3513752571634776
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "query": "s3:GetObject",
+          "category": "identifier",
+          "relevance": {
+            "D11": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D11",
+              "score": 3.3513752571634776
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "query": "HTTP 412",
+          "category": "identifier",
+          "relevance": {
+            "D17": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D17",
+              "score": 6.297285406218791
+            },
+            {
+              "document_id": "D09",
+              "score": 2.9459101490553135
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "query": "IfNoneMatch",
+          "category": "identifier",
+          "relevance": {
+            "D10": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D10",
+              "score": 3.3513752571634776
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "query": "IAM permissions",
+          "category": "lexical",
+          "relevance": {
+            "D02": 3,
+            "D05": 2,
+            "D16": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D02",
+              "score": 5.380994674344636
+            },
+            {
+              "document_id": "D05",
+              "score": 5.380994674344636
+            },
+            {
+              "document_id": "D15",
+              "score": 2.435084525289323
+            },
+            {
+              "document_id": "D16",
+              "score": 2.435084525289323
+            }
+          ],
+          "precision": 0.6,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.9799889788426704
+        },
+        {
+          "query_id": "Q06",
+          "query": "Lambda logs metrics",
+          "category": "lexical",
+          "relevance": {
+            "D13": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D13",
+              "score": 9.360978590930488
+            },
+            {
+              "document_id": "D03",
+              "score": 2.6582280766035327
+            },
+            {
+              "document_id": "D16",
+              "score": 2.6582280766035327
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "query": "How can I monitor cloud spending?",
+          "category": "semantic",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q08",
+          "query": "How can I avoid saving duplicate results?",
+          "category": "semantic",
+          "relevance": {
+            "D20": 3,
+            "D10": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D20",
+              "score": 3.3513752571634776
+            }
+          ],
+          "precision": 0.2,
+          "recall": 0.5,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.7871546029909718
+        },
+        {
+          "query_id": "Q09",
+          "query": "Cómo almacenar archivos en la nube",
+          "category": "multilingual",
+          "relevance": {
+            "D01": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q10",
+          "query": "Cómo controlar los gastos de AWS",
+          "category": "multilingual",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D03",
+              "score": 2.6582280766035327
+            },
+            {
+              "document_id": "D14",
+              "score": 2.6582280766035327
+            },
+            {
+              "document_id": "D19",
+              "score": 2.6582280766035327
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "query_id": "Q11",
+          "query": "Which permission allows uploading files to S3?",
+          "category": "semantic",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 9.850152967164497
+            },
+            {
+              "document_id": "D11",
+              "score": 7.415068441875175
+            },
+            {
+              "document_id": "D12",
+              "score": 7.415068441875175
+            },
+            {
+              "document_id": "D10",
+              "score": 4.533696813957433
+            },
+            {
+              "document_id": "D03",
+              "score": 2.435084525289323
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q12",
+          "query": "PostgreSQL vector similarity",
+          "category": "lexical",
+          "relevance": {
+            "D18": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D18",
+              "score": 9.64866066338227
+            },
+            {
+              "document_id": "D06",
+              "score": 2.9459101490553135
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      ]
+    },
+    "bm25": {
+      "configuration": {
+        "k1": 1.2,
+        "b": 0.75
+      },
+      "overall": {
+        "precision": 0.2,
+        "recall": 0.7916666666666666,
+        "hit_rate": 0.8333333333333334,
+        "mrr": 0.7916666666666666,
+        "ndcg": 0.7848403630468691
+      },
+      "by_category": {
+        "identifier": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "lexical": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "multilingual": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "hit_rate": 0.5,
+          "mrr": 0.25,
+          "ndcg": 0.31546487678572877
+        },
+        "semantic": {
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "hit_rate": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.5957182009969906
+        }
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "query": "s3:PutObject",
+          "category": "identifier",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 2.5058496077839107
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "query": "s3:GetObject",
+          "category": "identifier",
+          "relevance": {
+            "D11": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D11",
+              "score": 2.7469899068489223
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "query": "HTTP 412",
+          "category": "identifier",
+          "relevance": {
+            "D17": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D17",
+              "score": 4.161359225307972
+            },
+            {
+              "document_id": "D09",
+              "score": 2.215272457251283
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "query": "IfNoneMatch",
+          "category": "identifier",
+          "relevance": {
+            "D10": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D10",
+              "score": 2.5058496077839107
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "query": "IAM permissions",
+          "category": "lexical",
+          "relevance": {
+            "D02": 3,
+            "D05": 2,
+            "D16": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D02",
+              "score": 3.8187188591353243
+            },
+            {
+              "document_id": "D05",
+              "score": 3.8187188591353243
+            },
+            {
+              "document_id": "D16",
+              "score": 1.5298375387524095
+            },
+            {
+              "document_id": "D15",
+              "score": 1.1994587061484099
+            }
+          ],
+          "precision": 0.6,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q06",
+          "query": "Lambda logs metrics",
+          "category": "lexical",
+          "relevance": {
+            "D13": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D13",
+              "score": 7.730999678803055
+            },
+            {
+              "document_id": "D03",
+              "score": 1.8650391267506141
+            },
+            {
+              "document_id": "D16",
+              "score": 1.7794214162647402
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "query": "How can I monitor cloud spending?",
+          "category": "semantic",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q08",
+          "query": "How can I avoid saving duplicate results?",
+          "category": "semantic",
+          "relevance": {
+            "D20": 3,
+            "D10": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D20",
+              "score": 2.5058496077839107
+            }
+          ],
+          "precision": 0.2,
+          "recall": 0.5,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.7871546029909718
+        },
+        {
+          "query_id": "Q09",
+          "query": "Cómo almacenar archivos en la nube",
+          "category": "multilingual",
+          "relevance": {
+            "D01": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q10",
+          "query": "Cómo controlar los gastos de AWS",
+          "category": "multilingual",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D03",
+              "score": 1.8650391267506141
+            },
+            {
+              "document_id": "D14",
+              "score": 1.8650391267506141
+            },
+            {
+              "document_id": "D19",
+              "score": 1.7013195252801872
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "query_id": "Q11",
+          "query": "Which permission allows uploading files to S3?",
+          "category": "semantic",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 5.978855994010365
+            },
+            {
+              "document_id": "D11",
+              "score": 4.950760609994202
+            },
+            {
+              "document_id": "D12",
+              "score": 4.950760609994202
+            },
+            {
+              "document_id": "D10",
+              "score": 2.5762169434499906
+            },
+            {
+              "document_id": "D03",
+              "score": 1.6034464018840413
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q12",
+          "query": "PostgreSQL vector similarity",
+          "category": "lexical",
+          "relevance": {
+            "D18": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D18",
+              "score": 7.355346275343198
+            },
+            {
+              "document_id": "D06",
+              "score": 2.45114885021504
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      ]
+    },
+    "bm25_k1_1_5": {
+      "configuration": {
+        "k1": 1.5,
+        "b": 0.75
+      },
+      "overall": {
+        "precision": 0.2,
+        "recall": 0.7916666666666666,
+        "hit_rate": 0.8333333333333334,
+        "mrr": 0.7916666666666666,
+        "ndcg": 0.7848403630468691
+      },
+      "by_category": {
+        "identifier": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "lexical": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "multilingual": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "hit_rate": 0.5,
+          "mrr": 0.25,
+          "ndcg": 0.31546487678572877
+        },
+        "semantic": {
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "hit_rate": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.5957182009969906
+        }
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "query": "s3:PutObject",
+          "category": "identifier",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 2.493264730941557
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "query": "s3:GetObject",
+          "category": "identifier",
+          "relevance": {
+            "D11": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D11",
+              "score": 2.7582707253729004
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "query": "HTTP 412",
+          "category": "identifier",
+          "relevance": {
+            "D17": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D17",
+              "score": 4.10913152801179
+            },
+            {
+              "document_id": "D09",
+              "score": 2.224369719133867
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "query": "IfNoneMatch",
+          "category": "identifier",
+          "relevance": {
+            "D10": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D10",
+              "score": 2.493264730941557
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "query": "IAM permissions",
+          "category": "lexical",
+          "relevance": {
+            "D02": 3,
+            "D05": 2,
+            "D16": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D02",
+              "score": 3.8344008513904084
+            },
+            {
+              "document_id": "D05",
+              "score": 3.8344008513904084
+            },
+            {
+              "document_id": "D16",
+              "score": 1.5287848177608374
+            },
+            {
+              "document_id": "D15",
+              "score": 1.1734829879390805
+            }
+          ],
+          "precision": 0.6,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q06",
+          "query": "Lambda logs metrics",
+          "category": "lexical",
+          "relevance": {
+            "D13": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D13",
+              "score": 7.803977054799921
+            },
+            {
+              "document_id": "D03",
+              "score": 1.872698116642254
+            },
+            {
+              "document_id": "D16",
+              "score": 1.7781969501169932
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "query": "How can I monitor cloud spending?",
+          "category": "semantic",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q08",
+          "query": "How can I avoid saving duplicate results?",
+          "category": "semantic",
+          "relevance": {
+            "D20": 3,
+            "D10": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D20",
+              "score": 2.493264730941557
+            }
+          ],
+          "precision": 0.2,
+          "recall": 0.5,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.7871546029909718
+        },
+        {
+          "query_id": "Q09",
+          "query": "Cómo almacenar archivos en la nube",
+          "category": "multilingual",
+          "relevance": {
+            "D01": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q10",
+          "query": "Cómo controlar los gastos de AWS",
+          "category": "multilingual",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D03",
+              "score": 1.872698116642254
+            },
+            {
+              "document_id": "D14",
+              "score": 1.872698116642254
+            },
+            {
+              "document_id": "D19",
+              "score": 1.6927751590785465
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        {
+          "query_id": "Q11",
+          "query": "Which permission allows uploading files to S3?",
+          "category": "semantic",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 5.948828985961254
+            },
+            {
+              "document_id": "D11",
+              "score": 4.971091457172694
+            },
+            {
+              "document_id": "D12",
+              "score": 4.971091457172694
+            },
+            {
+              "document_id": "D10",
+              "score": 2.563278667804161
+            },
+            {
+              "document_id": "D03",
+              "score": 1.6100311322565417
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q12",
+          "query": "PostgreSQL vector similarity",
+          "category": "lexical",
+          "relevance": {
+            "D18": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D18",
+              "score": 7.350284870306263
+            },
+            {
+              "document_id": "D06",
+              "score": 2.488913194154743
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      ]
+    },
+    "postgres_fts_rank": {
+      "configuration": {
+        "language": "english",
+        "query_parser": "websearch",
+        "ranking": "ts_rank"
+      },
+      "overall": {
+        "precision": 0.13333333333333333,
+        "recall": 0.5555555555555556,
+        "hit_rate": 0.5833333333333334,
+        "mrr": 0.5833333333333334,
+        "ndcg": 0.5594683814658178
+      },
+      "by_category": {
+        "identifier": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "lexical": {
+          "precision": 0.26666666666666666,
+          "recall": 0.8888888888888888,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.9045401925299379
+        },
+        "multilingual": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "semantic": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        }
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "query": "s3:PutObject",
+          "category": "identifier",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 0.16770437
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "query": "s3:GetObject",
+          "category": "identifier",
+          "relevance": {
+            "D11": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D11",
+              "score": 0.17594725
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "query": "HTTP 412",
+          "category": "identifier",
+          "relevance": {
+            "D17": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D17",
+              "score": 0.09910322
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "query": "IfNoneMatch",
+          "category": "identifier",
+          "relevance": {
+            "D10": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D10",
+              "score": 0.06079271
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "query": "IAM permissions",
+          "category": "lexical",
+          "relevance": {
+            "D02": 3,
+            "D05": 2,
+            "D16": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D05",
+              "score": 0.09910322
+            },
+            {
+              "document_id": "D02",
+              "score": 0.07614762
+            }
+          ],
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.7136205775898136
+        },
+        {
+          "query_id": "Q06",
+          "query": "Lambda logs metrics",
+          "category": "lexical",
+          "relevance": {
+            "D13": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D13",
+              "score": 0.2642635
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "query": "How can I monitor cloud spending?",
+          "category": "semantic",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q08",
+          "query": "How can I avoid saving duplicate results?",
+          "category": "semantic",
+          "relevance": {
+            "D20": 3,
+            "D10": 2
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q09",
+          "query": "Cómo almacenar archivos en la nube",
+          "category": "multilingual",
+          "relevance": {
+            "D01": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q10",
+          "query": "Cómo controlar los gastos de AWS",
+          "category": "multilingual",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q11",
+          "query": "Which permission allows uploading files to S3?",
+          "category": "semantic",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q12",
+          "query": "PostgreSQL vector similarity",
+          "category": "lexical",
+          "relevance": {
+            "D18": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D18",
+              "score": 0.2642635
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      ]
+    },
+    "postgres_fts_rank_cd": {
+      "configuration": {
+        "language": "english",
+        "query_parser": "websearch",
+        "ranking": "ts_rank_cd"
+      },
+      "overall": {
+        "precision": 0.13333333333333333,
+        "recall": 0.5555555555555556,
+        "hit_rate": 0.5833333333333334,
+        "mrr": 0.5833333333333334,
+        "ndcg": 0.5594683814658178
+      },
+      "by_category": {
+        "identifier": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        "lexical": {
+          "precision": 0.26666666666666666,
+          "recall": 0.8888888888888888,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.9045401925299379
+        },
+        "multilingual": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        "semantic": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        }
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "query": "s3:PutObject",
+          "category": "identifier",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D04",
+              "score": 0.114285715
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q02",
+          "query": "s3:GetObject",
+          "category": "identifier",
+          "relevance": {
+            "D11": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D11",
+              "score": 0.11666667
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q03",
+          "query": "HTTP 412",
+          "category": "identifier",
+          "relevance": {
+            "D17": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D17",
+              "score": 0.1
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q04",
+          "query": "IfNoneMatch",
+          "category": "identifier",
+          "relevance": {
+            "D10": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D10",
+              "score": 0.1
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q05",
+          "query": "IAM permissions",
+          "category": "lexical",
+          "relevance": {
+            "D02": 3,
+            "D05": 2,
+            "D16": 2
+          },
+          "retrieved": [
+            {
+              "document_id": "D05",
+              "score": 0.1
+            },
+            {
+              "document_id": "D02",
+              "score": 0.014285714
+            }
+          ],
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 0.7136205775898136
+        },
+        {
+          "query_id": "Q06",
+          "query": "Lambda logs metrics",
+          "category": "lexical",
+          "relevance": {
+            "D13": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D13",
+              "score": 0.033333335
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        },
+        {
+          "query_id": "Q07",
+          "query": "How can I monitor cloud spending?",
+          "category": "semantic",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q08",
+          "query": "How can I avoid saving duplicate results?",
+          "category": "semantic",
+          "relevance": {
+            "D20": 3,
+            "D10": 2
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q09",
+          "query": "Cómo almacenar archivos en la nube",
+          "category": "multilingual",
+          "relevance": {
+            "D01": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q10",
+          "query": "Cómo controlar los gastos de AWS",
+          "category": "multilingual",
+          "relevance": {
+            "D14": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q11",
+          "query": "Which permission allows uploading files to S3?",
+          "category": "semantic",
+          "relevance": {
+            "D04": 3
+          },
+          "retrieved": [],
+          "precision": 0.0,
+          "recall": 0.0,
+          "hit_rate": 0,
+          "mrr": 0.0,
+          "ndcg": 0.0
+        },
+        {
+          "query_id": "Q12",
+          "query": "PostgreSQL vector similarity",
+          "category": "lexical",
+          "relevance": {
+            "D18": 3
+          },
+          "retrieved": [
+            {
+              "document_id": "D18",
+              "score": 0.033333335
+            }
+          ],
+          "precision": 0.2,
+          "recall": 1.0,
+          "hit_rate": 1,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      ]
+    }
+  }
+}
