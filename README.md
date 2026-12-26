@@ -566,3 +566,19 @@ PostgreSQL document chunks include automatically generated text search vectors a
 A comparative benchmark evaluates TF, TF-IDF, BM25 and native PostgreSQL ranking functions against the same versioned AWS knowledge corpus.
 
 See [Advanced Lexical Retrieval](docs/lexical_ranking.md) for implementation details, benchmark instructions and architectural limitations.
+
+## Hybrid Retrieval and Reciprocal Rank Fusion
+
+The retrieval layer combines BM25 or PostgreSQL Full-Text Search with exact pgvector semantic retrieval using local multilingual MiniLM embeddings.
+
+- Unified chunk-level retrieval contracts and adapter-based architecture.
+- Standard and weighted Reciprocal Rank Fusion (RRF).
+- Deterministic ranking, deduplication and score provenance.
+- Explicit candidate scoping across lexical and dense retrieval.
+- Strict error propagation and model identity validation.
+- Reproducible evaluation across seven retrieval configurations using Precision@K, Recall@K, MRR, nDCG and retrieval latency.
+- Unit and PostgreSQL integration tests executed through GitHub Actions.
+
+Documentation: [Hybrid Retrieval](docs/hybrid_retrieval.md)
+
+Benchmark: [Hybrid Retrieval Report](reports/hybrid_retrieval.json)

@@ -21,6 +21,7 @@ class PostgresLexicalRepository:
         *,
         top_k: int = 5,
         ranking: str = "rank",
+        chunk_ids=None,
     ) -> list[RankedSearchHit]:
 
         if not isinstance(query, str):
@@ -35,8 +36,26 @@ class PostgresLexicalRepository:
         if ranking not in ("rank", "rank_cd"):
             raise ValueError("unsupported ranking")
 
-        if not query.strip():
+        # Optional explicit candidate scope; keep the legacy API and SQL
+        # parameter layout when no scope is supplied.
+        ids = None
+        if chunk_ids is not None:
+            if not isinstance(chunk_ids, (list, tuple)):
+                raise TypeError("chunk_ids must be a list or tuple")
+            if any(not isinstance(cid, str) for cid in chunk_ids):
+                raise TypeError("chunk IDs must be strings")
+            if any(not cid.strip() for cid in chunk_ids):
+                raise ValueError("chunk IDs must not be empty")
+            ids = list(chunk_ids)
+
+        if not query.strip() or ids == []:
             return []
+
+        scope_filter = (
+            sql.SQL("AND c.chunk_id = ANY(%s::text[])")
+            if ids is not None else sql.SQL("")
+        )
+        parameters = (query, ids, top_k) if ids is not None else (query, top_k)
 
         rank_function = (
             sql.SQL("pg_catalog.ts_rank")
@@ -64,17 +83,19 @@ class PostgresLexicalRepository:
                 numnode(q.value) > 0
                 AND querytree(q.value) <> 'T'
                 AND c.search_vector @@ q.value
+                {scope_filter}
             ORDER BY score DESC, c.chunk_id ASC
             LIMIT %s
         """).format(
             relation=self._relation,
             rank_function=rank_function,
+            scope_filter=scope_filter,
         )
 
         with self._connection.cursor() as cursor:
             cursor.execute(
                 statement,
-                (query, top_k),
+                parameters,
             )
 
             return [

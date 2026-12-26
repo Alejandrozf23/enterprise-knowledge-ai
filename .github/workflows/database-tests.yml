@@ -54,10 +54,10 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/015_lexical_search_schema.sql
           docker exec -i "$PG_CONTAINER" psql -U eka_dev -d eka -v ON_ERROR_STOP=1 < sql/016_validate_lexical_search.sql
 
-      - name: Run PostgreSQL FTS integration tests
+      - name: Run PostgreSQL FTS and hybrid integration tests
         run: |
           test -n "$EKA_FTS_TEST_DSN"
-          python -m pytest tests/test_fts_integration.py -q
+          python -m pytest tests/test_fts_integration.py tests/test_hybrid_integration.py -q
 
       - name: Run existing PostgreSQL integration tests
         run: >

@@ -44,3 +44,5 @@ pipeline_lab.py
 lexical_lab.py
 ranking_lab.py
 sql/fts_lab.sql
+hybrid_lab.py
+rank_fusion_lab.py
