@@ -58,7 +58,7 @@ PostgreSQL linguistic normalization may split technical identifiers. Exact ident
 - Hybrid retrieval.
 - Cross-encoder reranking.
 - Retrieval evaluation using larger domain-specific datasets.
-- 
+-
 ## Benchmark results
 
 Evaluation dataset: 20 documents, 12 labeled queries, Top-K=5.
