@@ -582,3 +582,25 @@ The retrieval layer combines BM25 or PostgreSQL Full-Text Search with exact pgve
 Documentation: [Hybrid Retrieval](docs/hybrid_retrieval.md)
 
 Benchmark: [Hybrid Retrieval Report](reports/hybrid_retrieval.json)
+
+## Cross-Encoder Reranking
+
+The retrieval pipeline supports a second-stage neural reranker
+using BAAI/bge-reranker-v2-m3.
+
+Features:
+
+- Provider-independent reranking contract.
+- Local CPU inference with pinned model revision.
+- Strict token-limit and score validation.
+- Preservation of original RRF scores and provenance.
+- Deterministic ranking and tie-breaking.
+- Paired RRF versus Cross-Encoder evaluation.
+- Candidate-depth experiments at 5, 10 and 20 candidates.
+- Unit tests and PostgreSQL integration tests.
+- No additional AWS inference costs for local evaluation.
+
+See [Cross-Encoder Reranking](docs/reranking.md)
+for architecture, reproduction instructions and limitations.
+
+Benchmark results: [Reranking Report](reports/reranking.json).

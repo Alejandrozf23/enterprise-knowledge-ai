@@ -57,7 +57,7 @@ jobs:
       - name: Run PostgreSQL FTS and hybrid integration tests
         run: |
           test -n "$EKA_FTS_TEST_DSN"
-          python -m pytest tests/test_fts_integration.py tests/test_hybrid_integration.py -q
+          python -m pytest tests/test_fts_integration.py tests/test_hybrid_integration.py tests/test_reranking_integration.py -q
 
       - name: Run existing PostgreSQL integration tests
         run: >
