@@ -46,3 +46,5 @@ ranking_lab.py
 sql/fts_lab.sql
 hybrid_lab.py
 rank_fusion_lab.py
+reranking_lab.py
+cross_encoder_lab.py
