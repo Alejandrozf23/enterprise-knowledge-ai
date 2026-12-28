@@ -1,8 +1,8 @@
 import pytest
-from document_models import NormalizedDocument
-from document_identity import build_document_id, build_chunk_id
-from document_chunking import build_chunks
-from document_persistence_service import artifact_rows, persist_artifact
+from eka.documents.document_models import NormalizedDocument
+from eka.documents.document_identity import build_document_id, build_chunk_id
+from eka.documents.document_chunking import build_chunks
+from eka.persistence.document_persistence_service import artifact_rows, persist_artifact
 
 
 def make_artifact(text='Amazon S3 provides object storage.', title='aws s3'):

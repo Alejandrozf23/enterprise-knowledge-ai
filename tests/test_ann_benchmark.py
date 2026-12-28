@@ -1,5 +1,5 @@
 import pytest
-from ann_benchmark import index_names, summarize
+from eka.evaluation.ann_benchmark import index_names, summarize
 
 def test_nested_index_plan():
     plan = {"Node Type": "Limit", "Plans": [

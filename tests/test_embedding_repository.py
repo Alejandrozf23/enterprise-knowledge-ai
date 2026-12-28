@@ -1,5 +1,5 @@
 import pytest
-from embedding_repository import ModelSpec, float32_vector, validate_top_k
+from eka.embeddings.embedding_repository import ModelSpec, float32_vector, validate_top_k
 
 
 @pytest.mark.parametrize('value', [True, 1.0, '3'])

@@ -1,7 +1,7 @@
 import pytest
 
-from document_models import NormalizedDocument
-from document_chunking import chunk_document, build_chunks
+from eka.documents.document_models import NormalizedDocument
+from eka.documents.document_chunking import chunk_document, build_chunks
 
 
 def make_document(content="one two three four five"):

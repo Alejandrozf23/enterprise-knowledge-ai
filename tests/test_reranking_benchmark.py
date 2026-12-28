@@ -1,4 +1,4 @@
-from retrieval_models import FusedHit
+from eka.retrieval.retrieval_models import FusedHit
 from scripts.evaluate_reranking import evaluate
 
 

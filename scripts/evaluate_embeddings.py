@@ -3,9 +3,9 @@ import argparse
 import json
 from pathlib import Path
 from importlib.metadata import version
-from local_embedding_provider import LocalEmbeddingProvider
-from document_embedding import embed_artifact
-from vector_math import cosine_similarity
+from eka.infrastructure.ml.local_embedding_provider import LocalEmbeddingProvider
+from eka.embeddings.document_embedding import embed_artifact
+from eka.embeddings.vector_math import cosine_similarity
 
 DOCUMENTS = {
     's3': 'Amazon S3 provides durable object storage.',

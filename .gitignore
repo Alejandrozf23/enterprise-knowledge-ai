@@ -37,3 +37,8 @@ Thumbs.db
 
 # Local learning laboratories
 /labs/
+
+# Python distributions
+/dist/
+*.egg-info/
+/.venv-wheel/

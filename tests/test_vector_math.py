@@ -1,6 +1,6 @@
 import math
 import pytest
-from vector_math import dot_product, l2_norm, normalize_vector, cosine_similarity
+from eka.embeddings.vector_math import dot_product, l2_norm, normalize_vector, cosine_similarity
 
 
 def test_dot():

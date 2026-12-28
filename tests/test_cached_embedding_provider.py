@@ -1,8 +1,8 @@
 from threading import Lock
 from uuid import uuid4
 import pytest
-from cached_embedding_provider import CachedEmbeddingProvider
-from embedding_cache import ClaimResult, ClaimState, Lease, CacheLeaseLost, CacheWaitTimeout, CacheAttemptsExhausted
+from eka.embeddings.cached_embedding_provider import CachedEmbeddingProvider
+from eka.embeddings.embedding_cache import ClaimResult, ClaimState, Lease, CacheLeaseLost, CacheWaitTimeout, CacheAttemptsExhausted
 
 
 class MemoryCache:

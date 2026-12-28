@@ -5,10 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-import s3_ingestion
-from lambda_handler import lambda_handler
-from document_batch_validator import DocumentBatchError
-from s3_ingestion import (
+import eka.infrastructure.aws.s3_ingestion as s3_ingestion
+from eka.infrastructure.aws.lambda_handler import lambda_handler
+from eka.documents.document_batch_validator import DocumentBatchError
+from eka.infrastructure.aws.s3_ingestion import (
     extract_s3_objects,
     load_s3_batch,
     process_s3_event,

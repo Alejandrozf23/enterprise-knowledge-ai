@@ -1,8 +1,8 @@
 from copy import deepcopy
 import pytest
-from document_pipeline import DocumentPipeline
-from embedding_repository import ModelSpec
-from pipeline_models import validate_artifact
+from eka.application.document_pipeline import DocumentPipeline
+from eka.embeddings.embedding_repository import ModelSpec
+from eka.application.pipeline_models import validate_artifact
 from scripts.evaluate_document_pipeline import fixture_artifact, FakeProvider
 
 
@@ -78,7 +78,7 @@ def test_invalid_artifact(change):
 
 
 def test_identity_matches_s3():
-    from document_persistence import build_immutable_artifact
+    from eka.infrastructure.aws.document_persistence import build_immutable_artifact
     art=fixture_artifact('test')
     key,_=build_immutable_artifact(art['source']['bucket'],art['source']['key'],art)
     assert key=='processed/v2/'+validate_artifact(art)[0]+'.json'

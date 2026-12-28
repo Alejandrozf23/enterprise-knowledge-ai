@@ -2,7 +2,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from postgres_lexical_repository import (
+from eka.infrastructure.postgres.postgres_lexical_repository import (
     PostgresLexicalRepository,
 )
 

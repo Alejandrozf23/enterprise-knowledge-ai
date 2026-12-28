@@ -1,6 +1,6 @@
 import pytest
 
-from retrieval_models import RetrievalHit
+from eka.retrieval.retrieval_models import RetrievalHit
 from scripts.evaluate_hybrid_retrieval import (
     build_benchmark_fixture, build_experiments, evaluate_search, summarize, validate_queries,
 )

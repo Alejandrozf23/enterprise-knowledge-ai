@@ -2,8 +2,8 @@ import os
 from time import monotonic, sleep
 from uuid import uuid4
 import pytest
-from embedding_cache import CacheKey, ClaimState
-from postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
+from eka.embeddings.embedding_cache import CacheKey, ClaimState
+from eka.infrastructure.postgres.postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
 from scripts.evaluate_embedding_cache import experiment
 
 pytestmark = pytest.mark.skipif(os.getenv('EKA_CACHE_INTEGRATION') != '1', reason='requires disposable PostgreSQL integration database')
@@ -83,7 +83,7 @@ def test_expired_without_reclaim(cache,key):
 
 
 def test_no_connection_held_during_provider_call(connect,key):
-    from cached_embedding_provider import CachedEmbeddingProvider
+    from eka.embeddings.cached_embedding_provider import CachedEmbeddingProvider
     opened = []
     def factory():
         conn = connect()

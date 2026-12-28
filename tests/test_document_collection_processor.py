@@ -2,7 +2,7 @@ from copy import deepcopy
 
 import pytest
 
-from document_collection_processor import process_document_collection
+from eka.documents.document_collection_processor import process_document_collection
 
 
 def test_empty_collection():

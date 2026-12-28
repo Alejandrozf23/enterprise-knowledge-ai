@@ -13,13 +13,13 @@ pytestmark = pytest.mark.skipif(
 
 def test_real_scoped_reranking():
     import psycopg
-    from document_embedding import embed_artifact
-    from embedding_repository import ModelSpec
-    from hybrid_retriever import HybridRetriever
-    from postgres_document_repository import PostgresDocumentRepository
-    from postgres_embedding_repository import PostgresEmbeddingRepository
-    from postgres_lexical_repository import PostgresLexicalRepository
-    from retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
+    from eka.embeddings.document_embedding import embed_artifact
+    from eka.embeddings.embedding_repository import ModelSpec
+    from eka.retrieval.hybrid_retriever import HybridRetriever
+    from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+    from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+    from eka.infrastructure.postgres.postgres_lexical_repository import PostgresLexicalRepository
+    from eka.retrieval.retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
     from scripts.evaluate_hybrid_retrieval import build_benchmark_fixture
 
     tag = uuid4().hex
@@ -57,7 +57,7 @@ def test_real_scoped_reranking():
         fts = LexicalRetrieverAdapter.from_postgres_fts(fts_repo, allowed)
         assert [h.chunk_id for h in fts.search(marker)] == [ids["allowed"]]
         assert [h.chunk_id for h in dense.search(marker, top_k=2)] == [ids["allowed"], ids["other"]]
-        from reranking_retriever import RerankingRetriever
+        from eka.reranking.reranking_retriever import RerankingRetriever
         class Scorer:
             model_id = "p104-synthetic-reranker"
             def score(self, query, documents):

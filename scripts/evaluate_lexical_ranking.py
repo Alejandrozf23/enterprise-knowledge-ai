@@ -7,12 +7,12 @@ from statistics import mean
 
 import psycopg
 
-from lexical_index import InvertedIndex
-from lexical_ranking import RankedLexicalIndex
-from postgres_lexical_repository import (
+from eka.retrieval.lexical_index import InvertedIndex
+from eka.retrieval.lexical_ranking import RankedLexicalIndex
+from eka.infrastructure.postgres.postgres_lexical_repository import (
     PostgresLexicalRepository,
 )
-from retrieval_metrics import (
+from eka.evaluation.retrieval_metrics import (
     precision_at_k,
     recall_at_k,
     hit_at_k,

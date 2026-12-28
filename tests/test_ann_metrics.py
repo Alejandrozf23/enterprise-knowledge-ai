@@ -1,6 +1,6 @@
 import math
 import pytest
-from ann_metrics import recall_at_k, percentile, speedup
+from eka.evaluation.ann_metrics import recall_at_k, percentile, speedup
 
 @pytest.mark.parametrize("exact,ann,k,expected", [
     ([1,2,3],[1,2,3],3,1),

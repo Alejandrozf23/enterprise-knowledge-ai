@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 from importlib.metadata import version
-from bedrock_embedding_provider import BedrockEmbeddingProvider
+from eka.infrastructure.aws.bedrock_embedding_provider import BedrockEmbeddingProvider
 from scripts.evaluate_embeddings import evaluate, DOCUMENTS, QUERIES
 
 

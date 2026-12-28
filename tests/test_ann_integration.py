@@ -1,6 +1,6 @@
 import os
 import pytest
-from ann_benchmark import benchmark
+from eka.evaluation.ann_benchmark import benchmark
 
 @pytest.mark.skipif(not os.environ.get("EKA_ANN_TEST_DSN"),
                     reason="isolated ANN database not configured")

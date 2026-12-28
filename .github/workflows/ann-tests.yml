@@ -26,6 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pytest -r requirements-db.txt
+      - run: python -m pip install -e . --no-deps
       - run: |
           psql -h 127.0.0.1 -U eka_dev -d eka -v ON_ERROR_STOP=1 -c "CREATE EXTENSION vector"
           psql -h 127.0.0.1 -U eka_dev -d eka -v ON_ERROR_STOP=1 -f sql/009_ann_benchmark_setup.sql

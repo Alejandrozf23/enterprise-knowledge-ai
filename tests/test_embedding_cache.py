@@ -1,6 +1,6 @@
 import math
 import pytest
-from embedding_cache import CacheKey, cache_vector, positive_seconds
+from eka.embeddings.embedding_cache import CacheKey, cache_vector, positive_seconds
 
 
 def test_key_identity():

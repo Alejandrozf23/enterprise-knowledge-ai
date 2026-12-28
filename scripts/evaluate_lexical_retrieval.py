@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from lexical_index import InvertedIndex
-from retrieval_metrics import (
+from eka.retrieval.lexical_index import InvertedIndex
+from eka.evaluation.retrieval_metrics import (
     precision_at_k,
     recall_at_k,
     hit_at_k,

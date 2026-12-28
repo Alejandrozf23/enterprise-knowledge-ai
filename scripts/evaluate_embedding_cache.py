@@ -5,9 +5,9 @@ from pathlib import Path
 from threading import Barrier, Lock
 from time import perf_counter, sleep
 from uuid import uuid4
-from ann_metrics import percentile
-from cached_embedding_provider import CachedEmbeddingProvider
-from postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
+from eka.evaluation.ann_metrics import percentile
+from eka.embeddings.cached_embedding_provider import CachedEmbeddingProvider
+from eka.infrastructure.postgres.postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
 
 
 class CountingProvider:

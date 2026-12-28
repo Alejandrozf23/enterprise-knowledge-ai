@@ -13,13 +13,13 @@ pytestmark = pytest.mark.skipif(
 
 def test_real_scoped_fts_dense_and_hybrid():
     import psycopg
-    from document_embedding import embed_artifact
-    from embedding_repository import ModelSpec
-    from hybrid_retriever import HybridRetriever
-    from postgres_document_repository import PostgresDocumentRepository
-    from postgres_embedding_repository import PostgresEmbeddingRepository
-    from postgres_lexical_repository import PostgresLexicalRepository
-    from retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
+    from eka.embeddings.document_embedding import embed_artifact
+    from eka.embeddings.embedding_repository import ModelSpec
+    from eka.retrieval.hybrid_retriever import HybridRetriever
+    from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+    from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+    from eka.infrastructure.postgres.postgres_lexical_repository import PostgresLexicalRepository
+    from eka.retrieval.retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
     from scripts.evaluate_hybrid_retrieval import build_benchmark_fixture
 
     tag = uuid4().hex

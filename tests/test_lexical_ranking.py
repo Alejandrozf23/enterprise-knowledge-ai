@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from lexical_ranking import (
+from eka.retrieval.lexical_ranking import (
     RankedLexicalIndex,
     smooth_idf,
     bm25_idf,

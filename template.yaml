@@ -21,7 +21,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: build/lambda
-      Handler: lambda_handler.lambda_handler
+      Handler: eka.infrastructure.aws.lambda_handler.lambda_handler
       Runtime: python3.12
       MemorySize: 256
       Timeout: 30

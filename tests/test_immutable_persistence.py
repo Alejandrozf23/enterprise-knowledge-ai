@@ -5,10 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 from botocore.exceptions import ClientError
-from document_batch_validator import validate_document_batch
-from document_persistence import build_immutable_artifact, persist_immutable_batch
-from s3_ingestion import process_s3_event
-from lambda_handler import lambda_handler
+from eka.documents.document_batch_validator import validate_document_batch
+from eka.infrastructure.aws.document_persistence import build_immutable_artifact, persist_immutable_batch
+from eka.infrastructure.aws.s3_ingestion import process_s3_event
+from eka.infrastructure.aws.lambda_handler import lambda_handler
 
 
 def error(status, code):

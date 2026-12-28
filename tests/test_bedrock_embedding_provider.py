@@ -1,7 +1,7 @@
 import io
 import json
 import pytest
-from bedrock_embedding_provider import BedrockEmbeddingProvider, MODEL_ID
+from eka.infrastructure.aws.bedrock_embedding_provider import BedrockEmbeddingProvider, MODEL_ID
 from scripts.evaluate_embeddings import evaluate
 
 

@@ -32,8 +32,8 @@ The benchmark prompts for the local **eka_app** password; no AWS profile is requ
 
 ```python
 from cached_embedding_provider import CachedEmbeddingProvider
-from postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
-from document_embedding import embed_artifact
+from eka.infrastructure.postgres.postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
+from eka.embeddings.document_embedding import embed_artifact
 
 # connection_factory returns a fresh psycopg connection as eka_app.
 cache = PostgresEmbeddingCacheRepository(connection_factory)

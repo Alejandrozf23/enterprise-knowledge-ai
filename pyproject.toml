@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-knowledge-ai"
+version = "0.1.0"
+description = "Document ingestion and knowledge retrieval engineering project"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3>=1.40,<2"]
+db = ["psycopg[binary]==3.3.10", "pgvector==0.5.1"]
+dev = ["pytest", "build"]
+ml = ["sentence-transformers==6.3.0", "transformers==5.27.1", "torch==2.15.0+cpu"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["eka", "eka.*"]
+namespaces = false

@@ -6,11 +6,11 @@ from getpass import getpass
 from pathlib import Path
 from time import perf_counter
 
-from hybrid_retriever import HybridRetriever
-from local_reranker_provider import LocalRerankerProvider
-from reranking_retriever import RerankingRetriever
-from retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
-from retrieval_metrics import (
+from eka.retrieval.hybrid_retriever import HybridRetriever
+from eka.infrastructure.ml.local_reranker_provider import LocalRerankerProvider
+from eka.reranking.reranking_retriever import RerankingRetriever
+from eka.retrieval.retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
+from eka.evaluation.retrieval_metrics import (
     hit_at_k, ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank_at_k,
 )
 from scripts.evaluate_hybrid_retrieval import (
@@ -106,13 +106,13 @@ def main():
     queries = json.loads(queries_bytes)['queries']
     artifact, catalog, labels = build_benchmark_fixture(documents)
     validate_queries(queries, documents)
-    from database_config import connect_database
-    from document_embedding import embed_artifact
-    from embedding_repository import ModelSpec
-    from local_embedding_provider import LocalEmbeddingProvider
-    from postgres_document_repository import PostgresDocumentRepository
-    from postgres_embedding_repository import PostgresEmbeddingRepository
-    from postgres_lexical_repository import PostgresLexicalRepository
+    from eka.infrastructure.postgres.database_config import connect_database
+    from eka.embeddings.document_embedding import embed_artifact
+    from eka.embeddings.embedding_repository import ModelSpec
+    from eka.infrastructure.ml.local_embedding_provider import LocalEmbeddingProvider
+    from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+    from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+    from eka.infrastructure.postgres.postgres_lexical_repository import PostgresLexicalRepository
 
     password = getpass('PostgreSQL eka_app password: ')
     def connect():

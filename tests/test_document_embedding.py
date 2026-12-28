@@ -1,5 +1,5 @@
 import pytest
-from document_embedding import embed_artifact
+from eka.embeddings.document_embedding import embed_artifact
 
 
 class FakeProvider:

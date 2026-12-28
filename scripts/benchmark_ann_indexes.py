@@ -4,7 +4,7 @@ from getpass import getpass
 from pathlib import Path
 
 import psycopg
-from ann_benchmark import benchmark
+from eka.evaluation.ann_benchmark import benchmark
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

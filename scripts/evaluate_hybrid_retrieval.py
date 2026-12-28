@@ -8,13 +8,13 @@ from pathlib import Path
 from statistics import mean, median
 from time import perf_counter
 
-from hybrid_retriever import HybridRetriever
-from rank_fusion import validate_fusion_config
-from retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
-from retrieval_metrics import (
+from eka.retrieval.hybrid_retriever import HybridRetriever
+from eka.retrieval.rank_fusion import validate_fusion_config
+from eka.retrieval.retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
+from eka.evaluation.retrieval_metrics import (
     hit_at_k, ndcg_at_k, precision_at_k, recall_at_k, reciprocal_rank_at_k,
 )
-from retrieval_models import ChunkMetadata, FusedHit, validate_limit
+from eka.retrieval.retrieval_models import ChunkMetadata, FusedHit, validate_limit
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ("precision", "recall", "hit_rate", "mrr", "ndcg")
@@ -26,7 +26,7 @@ def build_benchmark_fixture(documents, *, prefix="p103"):
     No silent whitespace or chunking changes: the fixture must contain exactly
     the text used by the earlier lexical benchmark.
     """
-    from document_persistence import build_persisted_batch
+    from eka.infrastructure.aws.document_persistence import build_persisted_batch
 
     if not isinstance(documents, dict) or not documents:
         raise ValueError("documents must be a nonempty dictionary")
@@ -188,13 +188,13 @@ def main():
     artifact, catalog, labels = build_benchmark_fixture(documents)
     validate_queries(queries, documents)
 
-    from database_config import connect_database
-    from document_embedding import embed_artifact
-    from embedding_repository import ModelSpec
-    from local_embedding_provider import LocalEmbeddingProvider
-    from postgres_document_repository import PostgresDocumentRepository
-    from postgres_embedding_repository import PostgresEmbeddingRepository
-    from postgres_lexical_repository import PostgresLexicalRepository
+    from eka.infrastructure.postgres.database_config import connect_database
+    from eka.embeddings.document_embedding import embed_artifact
+    from eka.embeddings.embedding_repository import ModelSpec
+    from eka.infrastructure.ml.local_embedding_provider import LocalEmbeddingProvider
+    from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+    from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+    from eka.infrastructure.postgres.postgres_lexical_repository import PostgresLexicalRepository
 
     password = getpass("PostgreSQL eka_app password: ")
 

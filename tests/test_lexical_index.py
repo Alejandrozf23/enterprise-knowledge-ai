@@ -1,6 +1,6 @@
 import pytest
 
-from lexical_index import InvertedIndex, tokenize
+from eka.retrieval.lexical_index import InvertedIndex, tokenize
 
 
 @pytest.fixture

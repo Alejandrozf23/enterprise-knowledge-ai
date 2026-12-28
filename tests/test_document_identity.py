@@ -1,7 +1,7 @@
 import pytest
-from document_identity import build_document_id, build_chunk_id, build_output_key
-from document_models import NormalizedDocument
-from document_normalizer import normalize_document
+from eka.documents.document_identity import build_document_id, build_chunk_id, build_output_key
+from eka.documents.document_models import NormalizedDocument
+from eka.documents.document_normalizer import normalize_document
 
 
 def doc(title, content):

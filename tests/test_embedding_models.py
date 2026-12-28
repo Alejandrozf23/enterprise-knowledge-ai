@@ -1,6 +1,6 @@
 from dataclasses import FrozenInstanceError
 import pytest
-from embedding_models import EmbeddingRecord
+from eka.embeddings.embedding_models import EmbeddingRecord
 
 
 def test_record_immutable():

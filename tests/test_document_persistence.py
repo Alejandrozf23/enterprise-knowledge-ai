@@ -5,10 +5,10 @@ from io import BytesIO
 from types import SimpleNamespace
 
 import pytest
-from document_batch_validator import validate_document_batch
-from document_persistence import build_persisted_batch, persist_s3_batch
-from lambda_handler import lambda_handler
-from s3_ingestion import process_s3_event
+from eka.documents.document_batch_validator import validate_document_batch
+from eka.infrastructure.aws.document_persistence import build_persisted_batch, persist_s3_batch
+from eka.infrastructure.aws.lambda_handler import lambda_handler
+from eka.infrastructure.aws.s3_ingestion import process_s3_event
 
 
 class FakeS3:

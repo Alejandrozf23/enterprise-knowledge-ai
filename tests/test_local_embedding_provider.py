@@ -1,7 +1,7 @@
 import pytest
-from local_embedding_provider import LocalEmbeddingProvider
+from eka.infrastructure.ml.local_embedding_provider import LocalEmbeddingProvider
 from scripts.evaluate_embeddings import evaluate
-from document_embedding import embed_artifact
+from eka.embeddings.document_embedding import embed_artifact
 
 SHA = 'a' * 40
 

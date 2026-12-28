@@ -1,11 +1,11 @@
 import os
 from uuid import uuid4
 import pytest
-from database_config import connect_database
-from embedding_models import EmbeddingRecord
-from embedding_repository import ModelSpec
-from postgres_embedding_repository import PostgresEmbeddingRepository
-from document_repository import PersistenceConflict
+from eka.infrastructure.postgres.database_config import connect_database
+from eka.embeddings.embedding_models import EmbeddingRecord
+from eka.embeddings.embedding_repository import ModelSpec
+from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+from eka.persistence.document_repository import PersistenceConflict
 
 pytestmark = pytest.mark.skipif(os.getenv('EKA_DB_INTEGRATION') != '1', reason='Explicit database integration opt-in')
 

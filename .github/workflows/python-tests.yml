@@ -36,8 +36,19 @@ jobs:
       - name: Install database dependencies
         run: python -m pip install -r requirements-db.txt
 
+      - name: Install EKA
+        run: python -m pip install -e . --no-deps
+
       - name: Validate installed dependencies
         run: python -m pip check
 
       - name: Run tests
         run: python -m pytest -q
+      - name: Build wheel and test installed distribution
+        run: |
+          python -m pip install build
+          python -m build --wheel
+          python -m venv "$RUNNER_TEMP/eka-wheel"
+          "$RUNNER_TEMP/eka-wheel/bin/python" -m pip install dist/*.whl -r requirements.txt
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/eka-wheel/bin/python" -I "$GITHUB_WORKSPACE/scripts/check_package_install.py"

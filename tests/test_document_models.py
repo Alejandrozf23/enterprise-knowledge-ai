@@ -3,11 +3,11 @@ from copy import deepcopy
 
 import pytest
 
-from document_models import (
+from eka.documents.document_models import (
     NormalizedDocument,
     build_document_records,
 )
-from document_batch_validator import DocumentBatchError
+from eka.documents.document_batch_validator import DocumentBatchError
 
 
 def test_build_records_normalizes_and_deduplicates():

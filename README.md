@@ -2,9 +2,9 @@
 
 **Ingeniería Python para procesamiento documental y base técnica de una plataforma de conocimiento con GenAI.**
 
-`enterprise-knowledge-ai` es un proyecto de portafolio orientado a construir, de forma incremental y verificable, un pipeline de ingesta, validación, normalización, deduplicación y fragmentación de documentos. Su siguiente etapa es ejecutar la ingesta mediante una arquitectura serverless en AWS y, posteriormente, incorporar recuperación semántica y generación aumentada por recuperación (RAG).
+`enterprise-knowledge-ai` es un proyecto de portafolio orientado a construir, de forma incremental y verificable, un pipeline de ingesta, validación, normalización, deduplicación y fragmentación de documentos. La ingesta serverless en AWS, persistencia vectorial local y recuperación híbrida con reranking ya se han validado en hitos previos. La generación RAG todavía está pendiente.
 
-> **Estado del proyecto (20 de noviembre de 2026):** pipeline Python y adaptador de eventos S3 implementados y probados localmente; infraestructura AWS SAM validada y compilada; identidad de desarrollo, roles de IAM, controles de costes y bucket privado de artefactos SAM configurados en una cuenta personal. **El stack de ingesta S3 → Lambda → CloudWatch todavía NO ha sido desplegado ni probado de extremo a extremo en AWS.**
+> **Baseline P10.4:** commit `f5544b0`, 618 pruebas aprobadas y 20 omitidas con FTS habilitado; tres workflows exitosos. La refactorización modular conserva este comportamiento como criterio de aceptación.
 
 ## Contenido
 
@@ -33,10 +33,10 @@
 | Autenticación AWS y controles IAM | **Configurados en el laboratorio** | IAM, MFA y AWS CLI/STS |
 | Bucket S3 para artefactos de despliegue | **Creado y verificado** | Región, bloqueo público y cifrado |
 | Presupuesto y alertas AWS | **Configurados** | Presupuesto y destinatario verificados |
-| Stack de ingesta S3 → Lambda → CloudWatch | **Pendiente de despliegue real** | No hay ejecución cloud confirmada |
-| Embeddings, vector store, retrieval, RAG y agentes | **Planificado** | Aún no implementado |
+| Stack de ingesta S3 → Lambda → CloudWatch | **Validado en AWS (P7.7)** | Ingesta, CloudWatch y persistencia inmutable |
+| Embeddings, vector store, retrieval, RAG y agentes | **Parcialmente implementado** | Embeddings, pgvector y recuperación; generación RAG y agentes pendientes |
 
-**Calidad confirmada:** último resultado local observado: **134 tests aprobados** (`pytest`). El workflow `.github/workflows/python-tests.yml` se ha ejecutado satisfactoriamente con Python 3.12 y 3.13. No se afirma un porcentaje de cobertura, un despliegue productivo ni una certificación profesional basándose en estas pruebas.
+**Calidad confirmada:** último resultado local observado: **618 tests aprobados en P10.4** (`pytest`). El workflow `.github/workflows/python-tests.yml` se ha ejecutado satisfactoriamente con Python 3.12 y 3.13. No se afirma un porcentaje de cobertura, un despliegue productivo ni una certificación profesional basándose en estas pruebas.
 
 ## Arquitectura
 
@@ -54,7 +54,7 @@ flowchart LR
 
 El pipeline privilegia funciones con contratos claros, comprobaciones defensivas, manejo explícito de excepciones, no mutación de entradas cuando corresponde y pruebas automatizadas.
 
-### 2. Arquitectura serverless preparada (aún no desplegada)
+### 2. Arquitectura serverless validada en AWS (P7.7)
 
 ```mermaid
 flowchart LR
@@ -64,7 +64,7 @@ flowchart LR
     L --> CW[CloudWatch Logs 7 días]
 ```
 
-Esta segunda arquitectura está **declarada en `template.yaml`** y su lógica de aplicación está **probada con dobles de prueba**, pero no se debe interpretar como un sistema ya ejecutado en AWS.
+La arquitectura está declarada en `template.yaml` y se validó en AWS en P7.7. La versión modular requiere una nueva validación local y, antes de un futuro despliegue, revisión del change set.
 
 El bucket de **artefactos SAM**, creado por separado, almacena paquetes para un futuro despliegue y **no recibe documentos del pipeline de negocio**.
 
@@ -72,63 +72,61 @@ El bucket de **artefactos SAM**, creado por separado, almacena paquetes para un 
 
 ### Normalización y validación
 
-- `document_normalizer.py`: `normalize_document()` y `normalize_documents()`. Valida datos de entrada y normaliza títulos, contenido y conteos de palabras sin modificar los originales.
-- `document_batch_validator.py`: `validate_document_batch()` y la excepción de dominio `DocumentBatchError`. Aplica políticas de validación de lotes y puede rechazar duplicados.
-- `document_models.py`: `NormalizedDocument` y `build_document_records()`. Modelo mediante `dataclass`, invariantes, inmutabilidad de campos y serialización con `to_dict()`.
+- `src/eka/documents/document_normalizer.py`: `normalize_document()` y `normalize_documents()`. Valida datos de entrada y normaliza títulos, contenido y conteos de palabras sin modificar los originales.
+- `src/eka/documents/document_batch_validator.py`: `validate_document_batch()` y la excepción de dominio `DocumentBatchError`. Aplica políticas de validación de lotes y puede rechazar duplicados.
+- `src/eka/documents/document_models.py`: `NormalizedDocument` y `build_document_records()`. Modelo mediante `dataclass`, invariantes, inmutabilidad de campos y serialización con `to_dict()`.
 
 ### Colecciones y estadísticas
 
-- `document_collection_processor.py`: `process_document_collection()` y `process_document_collection_with_stats()`.
+- `src/eka/documents/document_collection_processor.py`: `process_document_collection()` y `process_document_collection_with_stats()`.
 - Deduplicación basada en **título y contenido normalizados**, preservando la primera aparición y el orden.
 - Estadísticas `total`, `unique` y `duplicates`, sujetas al invariante `total = unique + duplicates`.
 
 ### Ingesta y fragmentación
 
-- `document_ingestion.py`: `load_document_batch()`, `iter_jsonl_objects()` y `load_jsonl_batch()`. Lectura de JSON/JSONL, validación de formatos, iteración incremental de líneas y reutilización del pipeline.
-- `document_chunking.py`: `chunk_document()` y `build_chunks()`. Estrategias `fixed` y `single`, tamaños configurables, solapamiento y metadatos de fragmentación.
+- `src/eka/documents/document_ingestion.py`: `load_document_batch()`, `iter_jsonl_objects()` y `load_jsonl_batch()`. Lectura de JSON/JSONL, validación de formatos, iteración incremental de líneas y reutilización del pipeline.
+- `src/eka/documents/document_chunking.py`: `chunk_document()` y `build_chunks()`. Estrategias `fixed` y `single`, tamaños configurables, solapamiento y metadatos de fragmentación.
 - **Alcance actual del chunking:** segmentación por palabras mediante `split()`; **no** utiliza todavía tokenizadores específicos de LLM.
 
 ### Adaptador de AWS S3 y Lambda
 
-- `s3_ingestion.py`: `extract_s3_objects()`, `load_s3_batch()` y `process_s3_event()`.
+- `src/eka/infrastructure/aws/s3_ingestion.py`: `extract_s3_objects()`, `load_s3_batch()` y `process_s3_event()`.
 - Interpreta registros de eventos S3, decodifica claves de objetos y filtra el prefijo `incoming/` con extensiones `.json` y `.jsonl`.
 - Utiliza un cliente S3 inyectable; las pruebas sustituyen AWS por clientes simulados.
 - Limita las lecturas a **5 MiB por objeto**, cierra los cuerpos de respuesta y utiliza archivos temporales sin convertir claves S3 en rutas locales.
-- `lambda_handler.py`: `lambda_handler(event, context)` crea el cliente de `boto3` en ejecución, delega la ingesta y registra información de procesamiento.
+- `src/eka/infrastructure/aws/lambda_handler.py`: `lambda_handler(event, context)` crea el cliente de `boto3` en ejecución, delega la ingesta y registra información de procesamiento.
 
-**Consideración operacional:** S3 puede entregar notificaciones más de una vez. El adaptador contempla el procesamiento de múltiples registros y la propagación de errores, pero **no tiene idempotencia persistente** ni una cola de reintentos/DLQ implementada.
+**Consideración operacional:** S3 puede entregar notificaciones más de una vez. El adaptador contempla el procesamiento de múltiples registros y la propagación de errores, pero dispone de persistencia inmutable condicional desde P7.7; no tiene una cola de reintentos/DLQ implementada ni garantías exactly-once.
 
 ## Estructura del repositorio
 
 ```text
 enterprise-knowledge-ai/
-├── .github/
-│   └── workflows/
-│       └── python-tests.yml
-├── scripts/
-│   └── prepare_lambda.py
-├── tests/
-│   ├── test_document_normalizer.py
-│   ├── test_document_collection_processor.py
-│   ├── test_document_collection_stats.py
-│   ├── test_document_batch_validator.py
-│   ├── test_document_models.py
-│   ├── test_document_ingestion.py
-│   ├── test_document_chunking.py
-│   └── test_s3_ingestion.py
-├── document_normalizer.py
-├── document_collection_processor.py
-├── document_batch_validator.py
-├── document_models.py
-├── document_ingestion.py
-├── document_chunking.py
-├── s3_ingestion.py
-├── lambda_handler.py
-├── template.yaml
-├── requirements.txt
-├── requirements-dev.txt
-├── README.md
-└── .gitignore
+  src/eka/
+    documents/
+    embeddings/
+    retrieval/
+    reranking/
+    application/
+    persistence/
+    infrastructure/
+      aws/
+      postgres/
+      ml/
+    evaluation/
+  tests/
+  scripts/
+  datasets/
+  sql/
+  docs/
+  reports/
+  labs/ (local, ignored)
+  .github/workflows/
+  pyproject.toml
+  compose.yaml
+  template.yaml
+  requirements*.txt
+  README.md
 ```
 
 Los directorios `build/lambda/` y `.aws-sam/` se generan localmente y se mantienen excluidos del control de versiones.
@@ -151,6 +149,8 @@ python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-db.txt
+python -m pip install -e . --no-deps
 ```
 
 ### Ejecutar tests
@@ -159,7 +159,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-Última línea de resultados confirmada: `134 passed`.
+Última línea de resultados confirmada: `618 passed, 20 skipped` (baseline P10.4 con FTS habilitado).
 
 Las pruebas cubren normalización, validaciones, excepciones, inmutabilidad, deduplicación, estadísticas, modelos `dataclass`, JSON/JSONL, fragmentación, lectura S3 simulada, cierre de recursos, límite de tamaño, filtrado de eventos, orquestación y el handler Lambda con dependencias simuladas.
 
@@ -171,9 +171,15 @@ sam validate --lint -t template.yaml --region us-east-1 --profile eka-dev
 sam build
 ```
 
-`scripts/prepare_lambda.py` reconstruye `build/lambda/` con **nueve archivos**: ocho módulos Python productivos y `requirements.txt`. SAM utiliza `CodeUri: build/lambda`; los tests, los workflows y la documentación no forman parte del artefacto revisado.
+`scripts/prepare_lambda.py` reconstruye `build/lambda/` con un conjunto explícito de diez módulos de ingesta, sus `__init__.py` y `requirements.txt`. SAM utiliza `CodeUri: build/lambda`; los tests, los workflows y la documentación no forman parte del artefacto revisado.
 
 > **No guardar archivos manuales en `build/lambda/`:** el script recrea esa carpeta. Los comandos anteriores preparan y validan el código; **no realizan un despliegue real**.
+
+## Empaquetado Python
+
+Instalar en modo editable en cada entorno existente: `python -m pip install -e . --no-deps` después de instalar sus dependencias. `pyproject.toml` declara extras `aws`, `db`, `dev` y `ml`. Para ML conservar la instalación CPU desde el índice de PyTorch indicada en `requirements-embeddings.txt`; no instalar ML en Lambda ni en CI. Los scripts y datasets siguen en el repositorio y se ejecutan desde su raíz. El wheel distribuye los módulos `eka`, no los scripts de laboratorio ni los datasets.
+
+Construir con `python -m build --wheel` y verificar desde fuera del repositorio con `scripts/check_package_install.py` (instalar el wheel y las dependencias AWS en el entorno aislado). Véase [arquitectura de paquetes](docs/package_architecture.md).
 
 ## Integración con AWS
 
@@ -183,8 +189,8 @@ sam build
 | --- | --- |
 | Bucket S3 de ingesta | Nombre derivado de stack, región y cuenta; cifrado SSE-S3; bloqueo completo de acceso público |
 | Notificaciones S3 | Eventos `s3:ObjectCreated:*` filtrados por `incoming/` y sufijos `.json` / `.jsonl` |
-| Función Lambda | Python 3.12, 256 MiB, timeout de 30 s, concurrencia reservada de 2 |
-| Permisos de ejecución | Rol IAM existente con lectura de `incoming/*` y escritura de logs |
+| Función Lambda | Python 3.12, 256 MiB, timeout de 30 s |
+| Permisos de ejecución | Rol IAM existente con lectura de `incoming/*`, escritura de resultados `processed/*` y logs |
 | CloudWatch Logs | Grupo de logs dedicado con retención de 7 días |
 | Outputs del stack | Nombre del bucket de entrada y nombre de la función |
 
@@ -199,7 +205,7 @@ La plantilla fue ajustada localmente para referenciar el rol preexistente `eka-l
 - Bucket **privado de artefactos de despliegue SAM** creado y verificado con los cuatro controles de acceso público activados, cifrado SSE-S3 (`AES256`) y región `us-east-1` (`LocationConstraint: null` en esa región).
 - Presupuesto mensual de costes, configurado para **excluir créditos promocionales**, con dos umbrales de alerta y destinatario verificado.
 
-**No se han verificado aún:** la creación del bucket S3 de ingesta, la función Lambda en AWS, las notificaciones efectivas, los logs de ejecuciones reales ni un stack CloudFormation completado.
+**Verificado en P7.7:** stack de ingesta actualizado, notificaciones, logs y persistencia inmutable. La refactorización no modifica el stack desplegado hasta una actualización explícita.
 
 ### Convenciones del laboratorio
 
@@ -214,7 +220,7 @@ La plantilla fue ajustada localmente para referenciar el rol preexistente `eka-l
 
 `<ACCOUNT_ID>` y los pseudoparámetros son marcadores: **nunca publicar el identificador real de cuenta, credenciales, URLs de autorización, claves ni datos personales en el repositorio**.
 
-### Puerta de salida antes del primer despliegue
+### Puerta de salida antes de cada despliegue
 
 El despliegue **no es automático**. Antes de ejecutar `sam deploy` se debe:
 
@@ -234,7 +240,7 @@ El despliegue **no es automático**. Antes de ejecutar `sam deploy` se debe:
 - Credenciales temporales mediante AWS CLI; no se usan *access keys* permanentes de root.
 - IAM de mínimo privilegio y separación de usuario de despliegue, rol de CloudFormation y rol de ejecución Lambda.
 - Buckets privados con bloqueo de acceso público y cifrado en reposo.
-- Acceso de Lambda a objetos limitado al prefijo `incoming/*`.
+- Lectura de Lambda limitada a `incoming/*` y escritura de resultados a `processed/*`.
 - Retención de logs acotada y tamaño máximo de lectura por objeto.
 - Presupuesto de laboratorio y alertas verificadas. **Un presupuesto alerta, pero no detiene automáticamente el consumo ni garantiza la ausencia de cargos.**
 - No subir documentos de empresas, secretos, tokens, archivos `.aws/`, datos personales ni información confidencial a una cuenta de laboratorio o a GitHub.
@@ -242,12 +248,11 @@ El despliegue **no es automático**. Antes de ejecutar `sam deploy` se debe:
 
 ## Limitaciones conocidas
 
-- No existe todavía un flujo **S3 → Lambda → CloudWatch** desplegado y probado de extremo a extremo.
-- No existe persistencia de resultados ni idempotencia persistente frente a eventos S3 duplicados.
+- La persistencia inmutable no garantiza ejecución exactly-once.
 - No hay cola SQS, DLQ ni reconciliación implementadas.
 - La lectura S3 actual no es *streaming* de extremo a extremo.
 - El chunking es por palabras, no por tokens de modelos LLM.
-- No se han implementado embeddings, índices vectoriales, recuperación semántica, generación con LLM, RAG completo, API FastAPI ni agentes.
+- La generación con LLM, RAG completo, API y agentes siguen pendientes.
 - No se dispone de una cifra de cobertura de tests confirmada.
 - La infraestructura de identidades y permisos de AWS aún no es reproducible enteramente desde código.
 
@@ -259,10 +264,10 @@ El despliegue **no es automático**. Antes de ejecutar `sam deploy` se debe:
 | P7.1–P7.3 | Eventos S3, seguridad IAM, clientes simulados y orquestación | Completado |
 | P7.4 · Desarrollo local | Lambda, SAM, empaquetado y pruebas | Completado |
 | P7.4 · Laboratorio AWS | Cuenta, MFA, IAM, CLI, presupuesto y artefactos SAM | Configurado |
-| P7.4 · Primer despliegue | Validar permisos, desplegar stack, probar ingesta y limpiar | Pendiente |
-| Siguiente | Persistencia de resultados e idempotencia | Planificado |
-| Siguiente | Reintentos controlados, SQS/DLQ y observabilidad | Planificado |
-| Siguiente | Embeddings, almacenamiento vectorial y retrieval semántico | Planificado |
+| P7.4–P7.7 | Despliegue, observabilidad, persistencia e idempotencia | Completado |
+| Futuro | SQS/DLQ y reconciliación | Planificado |
+| P8–P10.4 | Embeddings, almacenamiento vectorial, retrieval y reranking | Completado |
+| Hito de ingeniería | Refactorización y empaquetado | En validación |
 | Siguiente | Pipeline RAG, evaluación y servicio de consulta | Planificado |
 | Futuro | API, agentes/herramientas y automatización IaC/CI-CD | Planificado |
 
@@ -271,7 +276,7 @@ El uso futuro de servicios como DynamoDB, SQS, EventBridge, Bedrock o Step Funct
 ## Criterios de verificación del MVP
 
 - [x] Pipeline Python y adaptador S3 probados localmente.
-- [x] 134 tests aprobados en el último control local.
+- [x] 618 tests aprobados y 20 omitidos en P10.4.
 - [x] CI de Python 3.12 y 3.13 verificada.
 - [x] `sam validate --lint` y `sam build` completados.
 - [x] Acceso AWS con MFA y perfil CLI temporal comprobado.
@@ -279,10 +284,10 @@ El uso futuro de servicios como DynamoDB, SQS, EventBridge, Bedrock o Step Funct
 - [x] Presupuesto y alertas con destinatario verificado.
 - [x] Bucket privado de artefactos SAM creado y validado.
 - [ ] Permisos efectivos y paquete del despliegue revisados de extremo a extremo.
-- [ ] *Change set* revisado y stack CloudFormation desplegado.
-- [ ] Bucket de entrada y Lambda creados mediante la plantilla.
-- [ ] Notificaciones S3 y logs CloudWatch verificados en AWS.
-- [ ] Archivo sintético procesado correctamente con estadísticas comprobadas.
+- [x] *Change set* revisado y stack CloudFormation desplegado en P7.7.
+- [x] Bucket de entrada y Lambda creados mediante la plantilla.
+- [x] Notificaciones S3 y logs CloudWatch verificados en AWS.
+- [x] Archivo sintético procesado correctamente con estadísticas comprobadas.
 - [ ] Limpieza y eliminación de recursos del laboratorio comprobadas.
 
 ---

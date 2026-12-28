@@ -4,11 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from embedding_repository import ModelSpec, SearchHit
-from hybrid_retriever import HybridRetriever, fuse_hits
-from lexical_ranking import RankedSearchHit
-from retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
-from retrieval_models import ChunkMetadata, RetrievalHit
+from eka.embeddings.embedding_repository import ModelSpec, SearchHit
+from eka.retrieval.hybrid_retriever import HybridRetriever, fuse_hits
+from eka.retrieval.lexical_ranking import RankedSearchHit
+from eka.retrieval.retrieval_adapters import DenseRetrieverAdapter, LexicalRetrieverAdapter
+from eka.retrieval.retrieval_models import ChunkMetadata, RetrievalHit
 
 CATALOG = {
     "A": ChunkMetadata("A", "doc-1", "Amazon S3 stores objects."),

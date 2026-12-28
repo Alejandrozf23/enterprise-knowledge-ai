@@ -2,9 +2,9 @@ from copy import deepcopy
 
 import pytest
 
-import document_batch_validator as validator_module
+import eka.documents.document_batch_validator as validator_module
 
-from document_batch_validator import (
+from eka.documents.document_batch_validator import (
     DocumentBatchError,
     validate_document_batch,
 )

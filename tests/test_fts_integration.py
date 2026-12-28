@@ -3,7 +3,7 @@ import os
 import psycopg
 import pytest
 
-from postgres_lexical_repository import (
+from eka.infrastructure.postgres.postgres_lexical_repository import (
     PostgresLexicalRepository,
 )
 

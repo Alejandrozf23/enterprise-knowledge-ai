@@ -1,9 +1,9 @@
 import os
 from uuid import uuid4
 import pytest
-from database_config import connect_database
-from postgres_document_repository import PostgresDocumentRepository
-from document_repository import PersistenceConflict
+from eka.infrastructure.postgres.database_config import connect_database
+from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+from eka.persistence.document_repository import PersistenceConflict
 from test_document_repository import make_artifact
 
 pytestmark = pytest.mark.skipif(os.getenv('EKA_DB_INTEGRATION') != '1', reason='Explicit database integration opt-in')
@@ -63,7 +63,7 @@ def test_delete_denied():
 
 
 def test_pipeline_artifact(repository):
-    from document_persistence import build_persisted_batch
+    from eka.infrastructure.aws.document_persistence import build_persisted_batch
     title = 'pipeline ' + uuid4().hex
     artifact = build_persisted_batch('demo', 'incoming/demo.json', {
         'documents': [{'title': title, 'content': 'Cloud storage', 'word_count': 2}],

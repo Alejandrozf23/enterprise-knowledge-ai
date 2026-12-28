@@ -1,6 +1,6 @@
 import os
 import pytest
-from database_config import connect_database
+from eka.infrastructure.postgres.database_config import connect_database
 from scripts.evaluate_document_pipeline import experiment,FakeProvider
 
 pytestmark=pytest.mark.skipif(os.getenv('EKA_PIPELINE_INTEGRATION')!='1',reason='requires disposable PostgreSQL database')
@@ -14,13 +14,13 @@ def test_recovery_replay_lineage_and_retrieval():
 def test_independent_model():
     from uuid import uuid4
     from scripts.evaluate_document_pipeline import fixture_artifact, CountingProvider
-    from cached_embedding_provider import CachedEmbeddingProvider
-    from document_pipeline import DocumentPipeline
-    from embedding_repository import ModelSpec
-    from postgres_document_repository import PostgresDocumentRepository
-    from postgres_embedding_repository import PostgresEmbeddingRepository
-    from postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
-    from postgres_pipeline_repository import PostgresPipelineRepository
+    from eka.embeddings.cached_embedding_provider import CachedEmbeddingProvider
+    from eka.application.document_pipeline import DocumentPipeline
+    from eka.embeddings.embedding_repository import ModelSpec
+    from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+    from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+    from eka.infrastructure.postgres.postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
+    from eka.infrastructure.postgres.postgres_pipeline_repository import PostgresPipelineRepository
     tag=uuid4().hex
     artifact=fixture_artifact(tag)
     docs=PostgresDocumentRepository(connect_database)

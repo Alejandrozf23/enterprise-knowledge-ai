@@ -1,7 +1,7 @@
 import pytest
 
-from document_normalizer import normalize_document
-from document_normalizer import normalize_documents
+from eka.documents.document_normalizer import normalize_document
+from eka.documents.document_normalizer import normalize_documents
 
 @pytest.mark.parametrize(
     "title,content,expected_title,expected_content,expected_count",

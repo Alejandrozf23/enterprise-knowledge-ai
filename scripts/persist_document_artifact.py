@@ -2,9 +2,9 @@ import argparse
 import json
 from getpass import getpass
 from pathlib import Path
-from database_config import connect_database
-from document_persistence_service import persist_artifact
-from postgres_document_repository import PostgresDocumentRepository
+from eka.infrastructure.postgres.database_config import connect_database
+from eka.persistence.document_persistence_service import persist_artifact
+from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
 
 
 def main():

@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from rank_fusion import reciprocal_rank_fusion
+from eka.retrieval.rank_fusion import reciprocal_rank_fusion
 
 RANKINGS = {"bm25": ["A", "B", "C"], "dense": ["B", "A", "D"]}
 

@@ -1,6 +1,6 @@
 import pytest
 
-from retrieval_metrics import (
+from eka.evaluation.retrieval_metrics import (
     precision_at_k,
     recall_at_k,
     hit_at_k,

@@ -4,15 +4,15 @@ from getpass import getpass
 import json
 from pathlib import Path
 from uuid import uuid4
-from cached_embedding_provider import CachedEmbeddingProvider
-from database_config import connect_database
-from document_persistence import build_persisted_batch
-from document_pipeline import DocumentPipeline
-from embedding_repository import ModelSpec
-from postgres_document_repository import PostgresDocumentRepository
-from postgres_embedding_repository import PostgresEmbeddingRepository
-from postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
-from postgres_pipeline_repository import PostgresPipelineRepository
+from eka.embeddings.cached_embedding_provider import CachedEmbeddingProvider
+from eka.infrastructure.postgres.database_config import connect_database
+from eka.infrastructure.aws.document_persistence import build_persisted_batch
+from eka.application.document_pipeline import DocumentPipeline
+from eka.embeddings.embedding_repository import ModelSpec
+from eka.infrastructure.postgres.postgres_document_repository import PostgresDocumentRepository
+from eka.infrastructure.postgres.postgres_embedding_repository import PostgresEmbeddingRepository
+from eka.infrastructure.postgres.postgres_embedding_cache_repository import PostgresEmbeddingCacheRepository
+from eka.infrastructure.postgres.postgres_pipeline_repository import PostgresPipelineRepository
 
 TEXTS = ['Amazon S3 provides durable object storage.', 'IAM manages access permissions and roles.']
 
@@ -112,7 +112,7 @@ def main():
     def connect(): return connect_database(password=password)
     results=[experiment(connect,FakeProvider(),'synthetic')]
     if args.revision:
-        from local_embedding_provider import LocalEmbeddingProvider
+        from eka.infrastructure.ml.local_embedding_provider import LocalEmbeddingProvider
         results.append(experiment(connect,LocalEmbeddingProvider(revision=args.revision,local_files_only=True),'local',inject_failure=False))
     target=Path('reports/document_pipeline.json')
     target.parent.mkdir(exist_ok=True)

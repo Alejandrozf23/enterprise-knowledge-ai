@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from document_batch_validator import DocumentBatchError
-from document_ingestion import (
+from eka.documents.document_batch_validator import DocumentBatchError
+from eka.documents.document_ingestion import (
     load_document_batch,
     load_jsonl_batch,
     iter_jsonl_objects,

@@ -1,7 +1,7 @@
 import sys
 from types import ModuleType
 import pytest
-from local_reranker_provider import LocalRerankerProvider, MODEL_NAME
+from eka.infrastructure.ml.local_reranker_provider import LocalRerankerProvider, MODEL_NAME
 
 
 class Array:

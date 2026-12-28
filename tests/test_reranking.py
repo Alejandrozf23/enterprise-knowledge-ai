@@ -1,8 +1,8 @@
 import pytest
 from dataclasses import FrozenInstanceError
-from retrieval_models import FusedHit, RankContribution
-from reranking_models import RerankedHit
-from reranking_retriever import RerankingRetriever
+from eka.retrieval.retrieval_models import FusedHit, RankContribution
+from eka.reranking.reranking_models import RerankedHit
+from eka.reranking.reranking_retriever import RerankingRetriever
 
 
 def hit(cid):
