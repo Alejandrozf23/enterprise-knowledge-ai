@@ -609,3 +609,6 @@ See [Cross-Encoder Reranking](docs/reranking.md)
 for architecture, reproduction instructions and limitations.
 
 Benchmark results: [Reranking Report](reports/reranking.json).
+### Advanced retrieval evaluation
+
+P10.5 adds AP/MAP, graded relevance, paired family bootstrap, per-category error analysis, answerability metrics, Pareto selection and illustrative regression gates. See [Advanced retrieval evaluation](docs/advanced_retrieval_evaluation.md) for reproducible local experiments and limitations.

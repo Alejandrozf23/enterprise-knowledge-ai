@@ -1,0 +1,1664 @@
+{
+  "schema_version": 1,
+  "dataset_id": "aws-retrieval-v2",
+  "split": "validation",
+  "digests": {
+    "corpus": "1288bd2db2b6ec3c38671898f3a19ab906dcec917b93029d30252f7b8b9276f3",
+    "queries": "06ac69fce6ec9c73d8115700e26965d09b08de4719e36f63efa3084e546d7e00",
+    "qrels": "1df0edc61ac675ccf828ccbf1eef54124fd66db1e3378a88dae092aa98d9c271"
+  },
+  "git_commit": "6c614644bd0947c257178948181fa0a632fbb311",
+  "git_dirty": true,
+  "python": "3.12.7",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "document_count": 32,
+  "query_count": 8,
+  "top_k": 5,
+  "candidate_k": 10,
+  "relevance_threshold": 2,
+  "ap_denominator": "total_relevant",
+  "ndcg_gain": "exponential",
+  "answerability_threshold": null,
+  "configuration": {
+    "embedding_model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:l2:float32:max128",
+    "reranker_model_id": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e:logits:max512",
+    "pgvector_extension": "1.0.0",
+    "role": "eka_app",
+    "device": "cpu",
+    "batch_size": 4,
+    "max_length": 512
+  },
+  "limitations": "Synthetic curated fixture, sparse judgments (unjudged treated as zero), small family count; sequential local timing, not SLA; no ACL or production security assessment.",
+  "experiments": {
+    "bm25": {
+      "overall": {
+        "query_count": 8,
+        "answerable_count": 6,
+        "precision": 0.16666666666666669,
+        "recall": 0.8333333333333334,
+        "mrr": 0.8333333333333334,
+        "hit_rate": 0.8333333333333334,
+        "ndcg": 0.8333333333333334,
+        "map": 0.8333333333333334,
+        "latency_p95_ms": 0.12209999840706587
+      },
+      "results": [
+        {
+          "query_id": "Q13",
+          "family_id": "runtime",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D07",
+            "D22"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.07130001904442906,
+          "top_logit": null,
+          "judged_fraction": 0.6666666666666666,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q14",
+          "family_id": "runtime",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 0.0281000102404505,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [
+            "D21"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q15",
+          "family_id": "rollback",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D23"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.033499993151053786,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q16",
+          "family_id": "rollback",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D24"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.06029999349266291,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D24"
+          ]
+        },
+        {
+          "query_id": "Q17",
+          "family_id": "queue",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D28",
+            "D31",
+            "D17",
+            "D09"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.12209999840706587,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q18",
+          "family_id": "queue",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D27"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.049299997044727206,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q19",
+          "family_id": "account",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D30",
+            "D15",
+            "D32",
+            "D03",
+            "D14"
+          ],
+          "metrics": null,
+          "latency_ms": 0.08480000542476773,
+          "top_logit": null,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D15"
+          ]
+        },
+        {
+          "query_id": "Q20",
+          "family_id": "secret",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D30",
+            "D11",
+            "D12",
+            "D22",
+            "D21"
+          ],
+          "metrics": null,
+          "latency_ms": 0.1218999968841672,
+          "top_logit": null,
+          "judged_fraction": 0.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        }
+      ],
+      "by_category": {
+        "identifier": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 0.07130001904442906
+        },
+        "multilingual": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.1,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "hit_rate": 0.5,
+          "ndcg": 0.5,
+          "map": 0.5,
+          "latency_p95_ms": 0.049299997044727206
+        },
+        "semantic": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 0.12209999840706587
+        },
+        "unanswerable": {
+          "query_count": 2,
+          "answerable_count": 0,
+          "latency_p95_ms": 0.1218999968841672
+        }
+      }
+    },
+    "fts": {
+      "overall": {
+        "query_count": 8,
+        "answerable_count": 6,
+        "precision": 0.06666666666666667,
+        "recall": 0.3333333333333333,
+        "mrr": 0.3333333333333333,
+        "hit_rate": 0.3333333333333333,
+        "ndcg": 0.3333333333333333,
+        "map": 0.3333333333333333,
+        "latency_p95_ms": 12.114000011933967
+      },
+      "results": [
+        {
+          "query_id": "Q13",
+          "family_id": "runtime",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D21"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 2.8708000027108938,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q14",
+          "family_id": "runtime",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 2.2150000149849802,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [
+            "D21"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q15",
+          "family_id": "rollback",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D23"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 12.114000011933967,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q16",
+          "family_id": "rollback",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 1.7766999953892082,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [
+            "D23"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q17",
+          "family_id": "queue",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 2.8409000078681856,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [
+            "D27"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q18",
+          "family_id": "queue",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 2.122300007613376,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [
+            "D27"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q19",
+          "family_id": "account",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [],
+          "metrics": null,
+          "latency_ms": 1.9080000056419522,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q20",
+          "family_id": "secret",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [],
+          "metrics": null,
+          "latency_ms": 2.0828000269830227,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        }
+      ],
+      "by_category": {
+        "identifier": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 12.114000011933967
+        },
+        "multilingual": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "hit_rate": 0,
+          "ndcg": 0.0,
+          "map": 0.0,
+          "latency_p95_ms": 2.2150000149849802
+        },
+        "semantic": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "hit_rate": 0,
+          "ndcg": 0.0,
+          "map": 0.0,
+          "latency_p95_ms": 2.8409000078681856
+        },
+        "unanswerable": {
+          "query_count": 2,
+          "answerable_count": 0,
+          "latency_p95_ms": 2.0828000269830227
+        }
+      }
+    },
+    "dense_exact": {
+      "overall": {
+        "query_count": 8,
+        "answerable_count": 6,
+        "precision": 0.2,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1,
+        "ndcg": 1.0,
+        "map": 1.0,
+        "latency_p95_ms": 89.18459998676553
+      },
+      "results": [
+        {
+          "query_id": "Q13",
+          "family_id": "runtime",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D22",
+            "D07",
+            "D13",
+            "D19"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 60.814799973741174,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q14",
+          "family_id": "runtime",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D22",
+            "D07",
+            "D19",
+            "D02"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 66.40280000283383,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q15",
+          "family_id": "rollback",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D17",
+            "D20",
+            "D28",
+            "D24"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 89.18459998676553,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D24"
+          ]
+        },
+        {
+          "query_id": "Q16",
+          "family_id": "rollback",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D24",
+            "D20",
+            "D06",
+            "D18"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 55.10259998845868,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D24"
+          ]
+        },
+        {
+          "query_id": "Q17",
+          "family_id": "queue",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D28",
+            "D20",
+            "D23",
+            "D18"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 56.636399996932596,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q18",
+          "family_id": "queue",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D28",
+            "D03",
+            "D24",
+            "D14"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 58.02230001427233,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q19",
+          "family_id": "account",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D29",
+            "D32",
+            "D30",
+            "D02",
+            "D08"
+          ],
+          "metrics": null,
+          "latency_ms": 56.64279998745769,
+          "top_logit": null,
+          "judged_fraction": 0.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q20",
+          "family_id": "secret",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D29",
+            "D05",
+            "D08",
+            "D01",
+            "D02"
+          ],
+          "metrics": null,
+          "latency_ms": 63.2171000179369,
+          "top_logit": null,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D29"
+          ]
+        }
+      ],
+      "by_category": {
+        "identifier": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 89.18459998676553
+        },
+        "multilingual": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 66.40280000283383
+        },
+        "semantic": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 56.636399996932596
+        },
+        "unanswerable": {
+          "query_count": 2,
+          "answerable_count": 0,
+          "latency_p95_ms": 63.2171000179369
+        }
+      }
+    },
+    "hybrid_rrf": {
+      "overall": {
+        "query_count": 8,
+        "answerable_count": 6,
+        "precision": 0.2,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1,
+        "ndcg": 1.0,
+        "map": 1.0,
+        "latency_p95_ms": 117.61740001384169
+      },
+      "results": [
+        {
+          "query_id": "Q13",
+          "family_id": "runtime",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D22",
+            "D07",
+            "D13",
+            "D19"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 65.88579999515787,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q14",
+          "family_id": "runtime",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D22",
+            "D07",
+            "D19",
+            "D02"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 68.87850002385676,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q15",
+          "family_id": "rollback",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D17",
+            "D20",
+            "D28",
+            "D24"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 117.61740001384169,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D24"
+          ]
+        },
+        {
+          "query_id": "Q16",
+          "family_id": "rollback",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D24",
+            "D20",
+            "D06",
+            "D18"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 58.513800002401695,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D24"
+          ]
+        },
+        {
+          "query_id": "Q17",
+          "family_id": "queue",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D28",
+            "D20",
+            "D23",
+            "D18"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 57.018599996808916,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q18",
+          "family_id": "queue",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D28",
+            "D03",
+            "D24",
+            "D14"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 54.1201000160072,
+          "top_logit": null,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q19",
+          "family_id": "account",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D29",
+            "D32",
+            "D30",
+            "D02",
+            "D08"
+          ],
+          "metrics": null,
+          "latency_ms": 55.430500011425465,
+          "top_logit": null,
+          "judged_fraction": 0.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q20",
+          "family_id": "secret",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D29",
+            "D05",
+            "D08",
+            "D01",
+            "D02"
+          ],
+          "metrics": null,
+          "latency_ms": 57.624700013548136,
+          "top_logit": null,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D29"
+          ]
+        }
+      ],
+      "by_category": {
+        "identifier": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 117.61740001384169
+        },
+        "multilingual": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 68.87850002385676
+        },
+        "semantic": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 58.513800002401695
+        },
+        "unanswerable": {
+          "query_count": 2,
+          "answerable_count": 0,
+          "latency_p95_ms": 57.624700013548136
+        }
+      }
+    },
+    "cross_encoder": {
+      "overall": {
+        "query_count": 8,
+        "answerable_count": 6,
+        "precision": 0.2,
+        "recall": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1,
+        "ndcg": 1.0,
+        "map": 1.0,
+        "latency_p95_ms": 1599.5148999791127
+      },
+      "results": [
+        {
+          "query_id": "Q13",
+          "family_id": "runtime",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D22",
+            "D07",
+            "D10",
+            "D19"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 1150.6032999895979,
+          "top_logit": 1.6606333255767822,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q14",
+          "family_id": "runtime",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D21",
+            "D07",
+            "D22",
+            "D06",
+            "D19"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 1299.286800029222,
+          "top_logit": 5.484433650970459,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D22"
+          ]
+        },
+        {
+          "query_id": "Q15",
+          "family_id": "rollback",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D20",
+            "D03",
+            "D22",
+            "D28"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 1162.3028000176419,
+          "top_logit": -0.4591946601867676,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q16",
+          "family_id": "rollback",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D23",
+            "D24",
+            "D12",
+            "D10",
+            "D28"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 1393.2201999996323,
+          "top_logit": 3.0830392837524414,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D24"
+          ]
+        },
+        {
+          "query_id": "Q17",
+          "family_id": "queue",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D20",
+            "D28",
+            "D10",
+            "D18"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 1599.5148999791127,
+          "top_logit": 6.012740135192871,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q18",
+          "family_id": "queue",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D27",
+            "D20",
+            "D28",
+            "D04",
+            "D10"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 1066.8264999985695,
+          "top_logit": 6.737431526184082,
+          "judged_fraction": 0.4,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D28"
+          ]
+        },
+        {
+          "query_id": "Q19",
+          "family_id": "account",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D29",
+            "D30",
+            "D32",
+            "D02",
+            "D14"
+          ],
+          "metrics": null,
+          "latency_ms": 1079.4826000055764,
+          "top_logit": -7.938759803771973,
+          "judged_fraction": 0.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q20",
+          "family_id": "secret",
+          "category": "unanswerable",
+          "answerable": false,
+          "ranking": [
+            "D29",
+            "D08",
+            "D24",
+            "D09",
+            "D01"
+          ],
+          "metrics": null,
+          "latency_ms": 1421.6520999907516,
+          "top_logit": -8.448285102844238,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": [
+            "D29"
+          ]
+        }
+      ],
+      "by_category": {
+        "identifier": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 1162.3028000176419
+        },
+        "multilingual": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 1299.286800029222
+        },
+        "semantic": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 1599.5148999791127
+        },
+        "unanswerable": {
+          "query_count": 2,
+          "answerable_count": 0,
+          "latency_p95_ms": 1421.6520999907516
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "bm25_vs_dense_exact": {
+      "recall": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.16666666666666666,
+        "ci_lower": 0.0,
+        "ci_upper": 0.5,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "mrr": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.16666666666666666,
+        "ci_lower": 0.0,
+        "ci_upper": 0.5,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ap": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.16666666666666666,
+        "ci_lower": 0.0,
+        "ci_upper": 0.5,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ndcg": {
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.16666666666666666,
+        "ci_lower": 0.0,
+        "ci_upper": 0.5,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "illustrative_quality_gate": {
+        "passed": true,
+        "failures": []
+      },
+      "identifier_gate": {
+        "passed": true,
+        "failures": []
+      }
+    },
+    "fts_vs_hybrid_rrf": {
+      "recall": {
+        "wins": 4,
+        "ties": 2,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 1.0,
+          "Q17": 1.0,
+          "Q18": 1.0
+        },
+        "mean_delta": 0.6666666666666666,
+        "ci_lower": 0.5,
+        "ci_upper": 1.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "mrr": {
+        "wins": 4,
+        "ties": 2,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 1.0,
+          "Q17": 1.0,
+          "Q18": 1.0
+        },
+        "mean_delta": 0.6666666666666666,
+        "ci_lower": 0.5,
+        "ci_upper": 1.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ap": {
+        "wins": 4,
+        "ties": 2,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 1.0,
+          "Q17": 1.0,
+          "Q18": 1.0
+        },
+        "mean_delta": 0.6666666666666666,
+        "ci_lower": 0.5,
+        "ci_upper": 1.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ndcg": {
+        "wins": 4,
+        "ties": 2,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 1.0,
+          "Q15": 0.0,
+          "Q16": 1.0,
+          "Q17": 1.0,
+          "Q18": 1.0
+        },
+        "mean_delta": 0.6666666666666666,
+        "ci_lower": 0.5,
+        "ci_upper": 1.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "illustrative_quality_gate": {
+        "passed": true,
+        "failures": []
+      },
+      "identifier_gate": {
+        "passed": true,
+        "failures": []
+      }
+    },
+    "dense_exact_vs_hybrid_rrf": {
+      "recall": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "mrr": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ap": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ndcg": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "illustrative_quality_gate": {
+        "passed": true,
+        "failures": []
+      },
+      "identifier_gate": {
+        "passed": true,
+        "failures": []
+      }
+    },
+    "hybrid_rrf_vs_cross_encoder": {
+      "recall": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "mrr": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ap": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "ndcg": {
+        "wins": 0,
+        "ties": 6,
+        "losses": 0,
+        "per_query": {
+          "Q13": 0.0,
+          "Q14": 0.0,
+          "Q15": 0.0,
+          "Q16": 0.0,
+          "Q17": 0.0,
+          "Q18": 0.0
+        },
+        "mean_delta": 0.0,
+        "ci_lower": 0.0,
+        "ci_upper": 0.0,
+        "samples": 10000,
+        "seed": 42,
+        "confidence_level": 0.95,
+        "unit_count": 3,
+        "unit": "family"
+      },
+      "illustrative_quality_gate": {
+        "passed": true,
+        "failures": []
+      },
+      "identifier_gate": {
+        "passed": true,
+        "failures": []
+      }
+    }
+  },
+  "pareto": [
+    {
+      "id": "bm25",
+      "quality": 0.8333333333333334,
+      "latency_ms": 0.12209999840706587
+    },
+    {
+      "id": "dense_exact",
+      "quality": 1.0,
+      "latency_ms": 89.18459998676553
+    }
+  ]
+}

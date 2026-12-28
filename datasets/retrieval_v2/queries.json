@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "queries": [
+    {
+      "query_id": "Q01",
+      "query": "s3:PutObject",
+      "category": "identifier",
+      "family_id": "write",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q02",
+      "query": "s3:GetObject",
+      "category": "identifier",
+      "family_id": "Q02",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q03",
+      "query": "HTTP 412",
+      "category": "identifier",
+      "family_id": "Q03",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q04",
+      "query": "IfNoneMatch",
+      "category": "identifier",
+      "family_id": "conditional",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q05",
+      "query": "IAM permissions",
+      "category": "lexical",
+      "family_id": "Q05",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q06",
+      "query": "Lambda logs metrics",
+      "category": "lexical",
+      "family_id": "Q06",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q07",
+      "query": "How can I monitor cloud spending?",
+      "category": "semantic",
+      "family_id": "budget",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q08",
+      "query": "How can I avoid saving duplicate results?",
+      "category": "semantic",
+      "family_id": "conditional",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q09",
+      "query": "Cómo almacenar archivos en la nube",
+      "category": "multilingual",
+      "family_id": "Q09",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q10",
+      "query": "Cómo controlar los gastos de AWS",
+      "category": "multilingual",
+      "family_id": "budget",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q11",
+      "query": "Which permission allows uploading files to S3?",
+      "category": "semantic",
+      "family_id": "write",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q12",
+      "query": "PostgreSQL vector similarity",
+      "category": "lexical",
+      "family_id": "Q12",
+      "split": "dev",
+      "answerable": true
+    },
+    {
+      "query_id": "Q13",
+      "query": "bedrock-runtime",
+      "category": "identifier",
+      "family_id": "runtime",
+      "split": "validation",
+      "answerable": true
+    },
+    {
+      "query_id": "Q14",
+      "query": "Qué cliente invoca modelos fundacionales",
+      "category": "multilingual",
+      "family_id": "runtime",
+      "split": "validation",
+      "answerable": true
+    },
+    {
+      "query_id": "Q15",
+      "query": "ROLLBACK",
+      "category": "identifier",
+      "family_id": "rollback",
+      "split": "validation",
+      "answerable": true
+    },
+    {
+      "query_id": "Q16",
+      "query": "How do I discard uncommitted SQL changes?",
+      "category": "semantic",
+      "family_id": "rollback",
+      "split": "validation",
+      "answerable": true
+    },
+    {
+      "query_id": "Q17",
+      "query": "Can a standard SQS queue deliver duplicates?",
+      "category": "semantic",
+      "family_id": "queue",
+      "split": "validation",
+      "answerable": true
+    },
+    {
+      "query_id": "Q18",
+      "query": "Puede SQS entregar un mensaje dos veces",
+      "category": "multilingual",
+      "family_id": "queue",
+      "split": "validation",
+      "answerable": true
+    },
+    {
+      "query_id": "Q19",
+      "query": "What is my AWS account number?",
+      "category": "unanswerable",
+      "family_id": "account",
+      "split": "validation",
+      "answerable": false
+    },
+    {
+      "query_id": "Q20",
+      "query": "What is the value of my stored secret?",
+      "category": "unanswerable",
+      "family_id": "secret",
+      "split": "validation",
+      "answerable": false
+    },
+    {
+      "query_id": "Q21",
+      "query": "HNSW graph",
+      "category": "identifier",
+      "family_id": "hnsw",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q22",
+      "query": "Qué índice vectorial utiliza un grafo",
+      "category": "multilingual",
+      "family_id": "hnsw",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q23",
+      "query": "Which index partitions vectors into lists?",
+      "category": "semantic",
+      "family_id": "ivf",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q24",
+      "query": "Qué índice agrupa vectores en listas",
+      "category": "multilingual",
+      "family_id": "ivf",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q25",
+      "query": "Which service records API activity?",
+      "category": "semantic",
+      "family_id": "audit",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q26",
+      "query": "Qué servicio registra actividad de API",
+      "category": "multilingual",
+      "family_id": "audit",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q27",
+      "query": "Managed relational database service",
+      "category": "semantic",
+      "family_id": "rds",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q28",
+      "query": "GIN full-text search",
+      "category": "identifier",
+      "family_id": "gin",
+      "split": "test",
+      "answerable": true
+    },
+    {
+      "query_id": "Q29",
+      "query": "How much did my AWS account spend yesterday?",
+      "category": "unanswerable",
+      "family_id": "privatecost",
+      "split": "test",
+      "answerable": false
+    },
+    {
+      "query_id": "Q30",
+      "query": "How many messages are in my queue right now?",
+      "category": "unanswerable",
+      "family_id": "privatequeue",
+      "split": "test",
+      "answerable": false
+    }
+  ]
+}

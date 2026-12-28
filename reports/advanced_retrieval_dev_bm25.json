@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "dataset_id": "aws-retrieval-v2",
+  "split": "dev",
+  "digests": {
+    "corpus": "1288bd2db2b6ec3c38671898f3a19ab906dcec917b93029d30252f7b8b9276f3",
+    "queries": "06ac69fce6ec9c73d8115700e26965d09b08de4719e36f63efa3084e546d7e00",
+    "qrels": "1df0edc61ac675ccf828ccbf1eef54124fd66db1e3378a88dae092aa98d9c271"
+  },
+  "git_commit": "6c614644bd0947c257178948181fa0a632fbb311",
+  "git_dirty": true,
+  "python": "3.12.7",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "document_count": 32,
+  "query_count": 12,
+  "top_k": 5,
+  "candidate_k": 10,
+  "relevance_threshold": 2,
+  "ap_denominator": "total_relevant",
+  "ndcg_gain": "exponential",
+  "answerability_threshold": null,
+  "configuration": {},
+  "limitations": "Synthetic curated fixture, sparse judgments (unjudged treated as zero), small family count; sequential local timing, not SLA; no ACL or production security assessment.",
+  "experiments": {
+    "bm25": {
+      "overall": {
+        "query_count": 12,
+        "answerable_count": 12,
+        "precision": 0.2,
+        "recall": 0.7916666666666666,
+        "mrr": 0.7777777777777778,
+        "hit_rate": 0.8333333333333334,
+        "ndcg": 0.7739295502492477,
+        "map": 0.7361111111111112,
+        "latency_p95_ms": 0.051700015319511294
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "family_id": "write",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D04"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.03660001675598323,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q02",
+          "family_id": "Q02",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D11"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.021099986042827368,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q03",
+          "family_id": "Q03",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D17",
+            "D09"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.021499989088624716,
+          "top_logit": null,
+          "judged_fraction": 0.5,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q04",
+          "family_id": "conditional",
+          "category": "identifier",
+          "answerable": true,
+          "ranking": [
+            "D10"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.01279998105019331,
+          "top_logit": null,
+          "judged_fraction": 1.0,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q05",
+          "family_id": "Q05",
+          "category": "lexical",
+          "answerable": true,
+          "ranking": [
+            "D02",
+            "D05",
+            "D16",
+            "D15"
+          ],
+          "metrics": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.02400000812485814,
+          "top_logit": null,
+          "judged_fraction": 0.75,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q06",
+          "family_id": "Q06",
+          "category": "lexical",
+          "answerable": true,
+          "ranking": [
+            "D13",
+            "D03",
+            "D16"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.024199980543926358,
+          "top_logit": null,
+          "judged_fraction": 0.3333333333333333,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q07",
+          "family_id": "budget",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D31",
+            "D27"
+          ],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 0.020100007532164454,
+          "top_logit": null,
+          "judged_fraction": 0.0,
+          "missed_relevant": [
+            "D14"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q08",
+          "family_id": "conditional",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D20",
+            "D31",
+            "D27"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 0.5,
+            "ndcg": 0.7871546029909718
+          },
+          "latency_ms": 0.02579999272711575,
+          "top_logit": null,
+          "judged_fraction": 0.3333333333333333,
+          "missed_relevant": [
+            "D10"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q09",
+          "family_id": "Q09",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [],
+          "metrics": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "hit_rate": 0,
+            "ap": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 0.011199997970834374,
+          "top_logit": null,
+          "judged_fraction": null,
+          "missed_relevant": [
+            "D01"
+          ],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q10",
+          "family_id": "budget",
+          "category": "multilingual",
+          "answerable": true,
+          "ranking": [
+            "D32",
+            "D03",
+            "D14",
+            "D29",
+            "D19"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "hit_rate": 1,
+            "ap": 0.3333333333333333,
+            "ndcg": 0.5
+          },
+          "latency_ms": 0.025899993488565087,
+          "top_logit": null,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q11",
+          "family_id": "write",
+          "category": "semantic",
+          "answerable": true,
+          "ranking": [
+            "D04",
+            "D11",
+            "D12",
+            "D10",
+            "D03"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.051700015319511294,
+          "top_logit": null,
+          "judged_fraction": 0.2,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        },
+        {
+          "query_id": "Q12",
+          "family_id": "Q12",
+          "category": "lexical",
+          "answerable": true,
+          "ranking": [
+            "D18",
+            "D06",
+            "D23",
+            "D31"
+          ],
+          "metrics": {
+            "precision": 0.2,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "hit_rate": 1,
+            "ap": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 0.025399989681318402,
+          "top_logit": null,
+          "judged_fraction": 0.25,
+          "missed_relevant": [],
+          "explicit_negatives": []
+        }
+      ],
+      "by_category": {
+        "identifier": {
+          "query_count": 4,
+          "answerable_count": 4,
+          "precision": 0.2,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 0.03660001675598323
+        },
+        "lexical": {
+          "query_count": 3,
+          "answerable_count": 3,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "hit_rate": 1,
+          "ndcg": 1.0,
+          "map": 1.0,
+          "latency_p95_ms": 0.025399989681318402
+        },
+        "multilingual": {
+          "query_count": 2,
+          "answerable_count": 2,
+          "precision": 0.1,
+          "recall": 0.5,
+          "mrr": 0.16666666666666666,
+          "hit_rate": 0.5,
+          "ndcg": 0.25,
+          "map": 0.16666666666666666,
+          "latency_p95_ms": 0.025899993488565087
+        },
+        "semantic": {
+          "query_count": 3,
+          "answerable_count": 3,
+          "precision": 0.13333333333333333,
+          "recall": 0.5,
+          "mrr": 0.6666666666666666,
+          "hit_rate": 0.6666666666666666,
+          "ndcg": 0.5957182009969906,
+          "map": 0.5,
+          "latency_p95_ms": 0.051700015319511294
+        }
+      }
+    }
+  },
+  "comparisons": {},
+  "pareto": [
+    {
+      "id": "bm25",
+      "quality": 0.7739295502492477,
+      "latency_ms": 0.051700015319511294
+    }
+  ]
+}
