@@ -4,6 +4,11 @@ import importlib.util
 import sys
 
 EXPECTED = (
+    "eka.context.context_models",
+    "eka.context.token_counter",
+    "eka.context.token_budget",
+    "eka.context.context_assembler",
+    "eka.evaluation.context_metrics",
     "eka.application.document_pipeline",
     "eka.application.pipeline_models",
     "eka.application.pipeline_repository",

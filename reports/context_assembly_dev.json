@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "split": "dev",
+  "digests": {
+    "corpus": "1288bd2db2b6ec3c38671898f3a19ab906dcec917b93029d30252f7b8b9276f3",
+    "queries": "06ac69fce6ec9c73d8115700e26965d09b08de4719e36f63efa3084e546d7e00",
+    "qrels": "1df0edc61ac675ccf828ccbf1eef54124fd66db1e3378a88dae092aa98d9c271"
+  },
+  "counter": "whitespace_word_proxy",
+  "strategy": "rank_first_skip",
+  "limitations": [
+    "Frozen rankings, no retrieval latency",
+    "Document IDs act as chunk IDs in fixture",
+    "Coverage is chunk-level proxy, not semantic answerability",
+    "Small curated dataset"
+  ],
+  "experiments": {
+    "bm25:24": {
+      "summary": {
+        "context_precision": 0.75,
+        "context_recall": 0.6527777777777778,
+        "evidence_retention": 0.8333333333333334,
+        "budget_utilization": 0.6076388888888888,
+        "duplicate_rate": 0.0,
+        "latency_p50_ms": 0.037500023609027267,
+        "latency_p95_ms": 0.11770002311095595,
+        "budget_overflow_count": 0,
+        "reference_integrity_count": 12,
+        "query_count": 12
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D04"
+          ],
+          "latency_ms": 0.05989999044686556,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7083333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q02",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D11"
+          ],
+          "latency_ms": 0.027699978090822697,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.625,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q03",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D17"
+          ],
+          "latency_ms": 0.032800016924738884,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7916666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q04",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D10"
+          ],
+          "latency_ms": 0.0173999578692019,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7083333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q05",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D02"
+          ],
+          "latency_ms": 0.04700000863522291,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 0.3333333333333333,
+          "evidence_retention": 0.3333333333333333,
+          "budget_utilization": 0.625,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q06",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D13"
+          ],
+          "latency_ms": 0.03460003063082695,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.5833333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q07",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D31"
+          ],
+          "latency_ms": 0.024100008886307478,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": null,
+          "budget_utilization": 0.625,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q08",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D20"
+          ],
+          "latency_ms": 0.11770002311095595,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 0.5,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7083333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q09",
+          "answerable": true,
+          "status": "NO_CANDIDATES",
+          "selected": [],
+          "selected_chunks": [],
+          "latency_ms": 0.004799978341907263,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": null,
+          "budget_utilization": 0.0,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q10",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D32"
+          ],
+          "latency_ms": 0.051499984692782164,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": 0.0,
+          "budget_utilization": 0.5416666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q11",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D04"
+          ],
+          "latency_ms": 0.051099981646984816,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7083333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q12",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D18"
+          ],
+          "latency_ms": 0.04040001658722758,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.6666666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        }
+      ]
+    },
+    "bm25:48": {
+      "summary": {
+        "context_precision": 0.5277777777777778,
+        "context_recall": 0.7916666666666666,
+        "evidence_retention": 1.0,
+        "budget_utilization": 0.6458333333333334,
+        "duplicate_rate": 0.0,
+        "latency_p50_ms": 0.03274998744018376,
+        "latency_p95_ms": 0.058999983593821526,
+        "budget_overflow_count": 0,
+        "reference_integrity_count": 12,
+        "query_count": 12
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D04"
+          ],
+          "latency_ms": 0.020600040443241596,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.3541666666666667,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q02",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D11"
+          ],
+          "latency_ms": 0.017000013031065464,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.3125,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q03",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2"
+          ],
+          "selected_chunks": [
+            "D17",
+            "D09"
+          ],
+          "latency_ms": 0.03130000550299883,
+          "reference_integrity": true,
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7083333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q04",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D10"
+          ],
+          "latency_ms": 0.01580000389367342,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.3541666666666667,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q05",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D02",
+            "D05",
+            "D16"
+          ],
+          "latency_ms": 0.05010003224015236,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.9583333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q06",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D13",
+            "D03",
+            "D16"
+          ],
+          "latency_ms": 0.03490003291517496,
+          "reference_integrity": true,
+          "context_precision": 0.3333333333333333,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.9375,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q07",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2"
+          ],
+          "selected_chunks": [
+            "D31",
+            "D27"
+          ],
+          "latency_ms": 0.023900007363408804,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": null,
+          "budget_utilization": 0.6666666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q08",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2"
+          ],
+          "selected_chunks": [
+            "D20",
+            "D31"
+          ],
+          "latency_ms": 0.03419996937736869,
+          "reference_integrity": true,
+          "context_precision": 0.5,
+          "context_recall": 0.5,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.6666666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q09",
+          "answerable": true,
+          "status": "NO_CANDIDATES",
+          "selected": [],
+          "selected_chunks": [],
+          "latency_ms": 0.004400033503770828,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": null,
+          "budget_utilization": 0.0,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q10",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D32",
+            "D03",
+            "D14"
+          ],
+          "latency_ms": 0.058999983593821526,
+          "reference_integrity": true,
+          "context_precision": 0.3333333333333333,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.8958333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q11",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D04",
+            "D11",
+            "D12"
+          ],
+          "latency_ms": 0.0570000265724957,
+          "reference_integrity": true,
+          "context_precision": 0.3333333333333333,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.9791666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q12",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D18",
+            "D06",
+            "D23"
+          ],
+          "latency_ms": 0.042899977415800095,
+          "reference_integrity": true,
+          "context_precision": 0.3333333333333333,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.9166666666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        }
+      ]
+    },
+    "bm25:96": {
+      "summary": {
+        "context_precision": 0.4638888888888889,
+        "context_recall": 0.7916666666666666,
+        "evidence_retention": 1.0,
+        "budget_utilization": 0.4253472222222222,
+        "duplicate_rate": 0.0,
+        "latency_p50_ms": 0.0363999861292541,
+        "latency_p95_ms": 0.06620003841817379,
+        "budget_overflow_count": 0,
+        "reference_integrity_count": 12,
+        "query_count": 12
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D04"
+          ],
+          "latency_ms": 0.019700033590197563,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.17708333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q02",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D11"
+          ],
+          "latency_ms": 0.01629994949325919,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.15625,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q03",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2"
+          ],
+          "selected_chunks": [
+            "D17",
+            "D09"
+          ],
+          "latency_ms": 0.02719997428357601,
+          "reference_integrity": true,
+          "context_precision": 0.5,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.3541666666666667,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q04",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1"
+          ],
+          "selected_chunks": [
+            "D10"
+          ],
+          "latency_ms": 0.015099998563528061,
+          "reference_integrity": true,
+          "context_precision": 1.0,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.17708333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q05",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "selected_chunks": [
+            "D02",
+            "D05",
+            "D16",
+            "D15"
+          ],
+          "latency_ms": 0.04499999340623617,
+          "reference_integrity": true,
+          "context_precision": 0.75,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.7083333333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q06",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D13",
+            "D03",
+            "D16"
+          ],
+          "latency_ms": 0.06459996802732348,
+          "reference_integrity": true,
+          "context_precision": 0.3333333333333333,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.46875,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q07",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2"
+          ],
+          "selected_chunks": [
+            "D31",
+            "D27"
+          ],
+          "latency_ms": 0.039300008211284876,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": null,
+          "budget_utilization": 0.3333333333333333,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q08",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "selected_chunks": [
+            "D20",
+            "D31",
+            "D27"
+          ],
+          "latency_ms": 0.03349996404722333,
+          "reference_integrity": true,
+          "context_precision": 0.3333333333333333,
+          "context_recall": 0.5,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.5104166666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q09",
+          "answerable": true,
+          "status": "NO_CANDIDATES",
+          "selected": [],
+          "selected_chunks": [],
+          "latency_ms": 0.004599976819008589,
+          "reference_integrity": true,
+          "context_precision": 0.0,
+          "context_recall": 0.0,
+          "evidence_retention": null,
+          "budget_utilization": 0.0,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q10",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "selected_chunks": [
+            "D32",
+            "D03",
+            "D14",
+            "D29",
+            "D19"
+          ],
+          "latency_ms": 0.056500022765249014,
+          "reference_integrity": true,
+          "context_precision": 0.2,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.78125,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q11",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "selected_chunks": [
+            "D04",
+            "D11",
+            "D12",
+            "D10",
+            "D03"
+          ],
+          "latency_ms": 0.06620003841817379,
+          "reference_integrity": true,
+          "context_precision": 0.2,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.8229166666666666,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        },
+        {
+          "query_id": "Q12",
+          "answerable": true,
+          "status": "READY",
+          "selected": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "selected_chunks": [
+            "D18",
+            "D06",
+            "D23",
+            "D31"
+          ],
+          "latency_ms": 0.04469999112188816,
+          "reference_integrity": true,
+          "context_precision": 0.25,
+          "context_recall": 1.0,
+          "evidence_retention": 1.0,
+          "budget_utilization": 0.6145833333333334,
+          "duplicate_rate": 0.0,
+          "budget_overflow": false
+        }
+      ]
+    }
+  }
+}
