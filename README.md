@@ -6,6 +6,10 @@
 
 > **Baseline P10.4:** commit `f5544b0`, 618 pruebas aprobadas y 20 omitidas con FTS habilitado; tres workflows exitosos. La refactorización modular conserva este comportamiento como criterio de aceptación.
 
+## Prompt Construction (P11.2)
+
+Provider-neutral prompts, strict response contracts and offline evaluation. See [Prompt Construction](docs/prompt_construction.md).
+
 ## Context Engineering (P11.1)
 
 Ensamblado determinista de evidencia, presupuesto y trazabilidad, sin invocar un LLM. Consulte [Context Engineering](docs/context_engineering.md) para contratos, limitaciones y evaluacion offline.

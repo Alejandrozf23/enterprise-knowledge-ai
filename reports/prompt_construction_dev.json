@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "split": "dev",
+  "digests": {
+    "corpus": "1288bd2db2b6ec3c38671898f3a19ab906dcec917b93029d30252f7b8b9276f3",
+    "queries": "06ac69fce6ec9c73d8115700e26965d09b08de4719e36f63efa3084e546d7e00",
+    "qrels": "1df0edc61ac675ccf828ccbf1eef54124fd66db1e3378a88dae092aa98d9c271"
+  },
+  "counter": "whitespace_word_proxy",
+  "evidence_budget": 24,
+  "context_window": 512,
+  "experiments": {
+    "bm25": {
+      "summary": {
+        "query_count": 12,
+        "built": 11,
+        "no_evidence": 1,
+        "budget_overflow_count": 0,
+        "reference_integrity_count": 11,
+        "deterministic_count": 11,
+        "invalid_citation_rejection_count": 11,
+        "mean_input_proxy": 87.45454545454545,
+        "latency_p95_ms": 0.1401000190526247
+      },
+      "results": [
+        {
+          "query_id": "Q01",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 86,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "a93790c01f933502fbd910e13a0c27d0709cceabb5a117a29d5ec4d30d8b2e02",
+          "latency_ms": 0.1314000110141933
+        },
+        {
+          "query_id": "Q02",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 84,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "d105e4be22ea2318fa892ed79ca6aa8cbfe5f6eef0bbcd1ad0ac9cebae17a7eb",
+          "latency_ms": 0.08550001075491309
+        },
+        {
+          "query_id": "Q03",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 89,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "47364456ba5e25c9120f68628be40debd519484aa8cd7ee1c11f2e3a176daabb",
+          "latency_ms": 0.0974999857135117
+        },
+        {
+          "query_id": "Q04",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 86,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "087e07f4d321d02a3c5e312a7a8999114c792b61db66ecdb80e20049649f9906",
+          "latency_ms": 0.07810001261532307
+        },
+        {
+          "query_id": "Q05",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 85,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "68a6b6e599bfde5f3eb2ba3bee9fba99d813e6d97fa8d11d55ce3d0492b970a4",
+          "latency_ms": 0.07800001185387373
+        },
+        {
+          "query_id": "Q06",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 85,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "bb04096aa7189f88e30cc6ef81fcf6ca10b3e5521df70a24523e375f8b65b083",
+          "latency_ms": 0.07700000423938036
+        },
+        {
+          "query_id": "Q07",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 89,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "84e9a98ff1839d8638b07bb76d7c3674b7322abeca9eb4254ee1ad3834947855",
+          "latency_ms": 0.07700000423938036
+        },
+        {
+          "query_id": "Q08",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 92,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "6ddc4cb0874fd88ca3a8ae7cc35dd32d08567939f342a7e680c3e8647edbba1d",
+          "latency_ms": 0.08319999324157834
+        },
+        {
+          "query_id": "Q09",
+          "status": "NO_CANDIDATES",
+          "generation_required": false
+        },
+        {
+          "query_id": "Q10",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 87,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "aadf4fb556391f3795e6dfe0806e1c07f132ce698c814ced4c9a08b43ebfcb4a",
+          "latency_ms": 0.09629997657611966
+        },
+        {
+          "query_id": "Q11",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 92,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "b0a5cbb60d7ed1b09e8effc5769584f385e700980ca68a94b70a0d77751d90a1",
+          "latency_ms": 0.08159998105838895
+        },
+        {
+          "query_id": "Q12",
+          "status": "BUILT",
+          "generation_required": true,
+          "input_proxy": 87,
+          "reference_integrity": true,
+          "deterministic": true,
+          "overflow": false,
+          "invalid_citation_rejected": true,
+          "template_digest": "e8e5186e489aa793943dd0c3fe8b54e3a6f5c117200503876fc5ee6116bcc48c",
+          "request_digest": "b82edb36aa3181d66629d05ec030cbc52914815519e2aed6feddb9da04441c7c",
+          "latency_ms": 0.1401000190526247
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Offline construction only",
+    "Proxy units, not model tokens",
+    "No LLM or semantic validation"
+  ]
+}

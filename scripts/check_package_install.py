@@ -4,6 +4,11 @@ import importlib.util
 import sys
 
 EXPECTED = (
+    "eka.prompting.prompt_models",
+    "eka.prompting.prompt_templates",
+    "eka.prompting.prompt_builder",
+    "eka.prompting.response_contract",
+
     "eka.context.context_models",
     "eka.context.token_counter",
     "eka.context.token_budget",
