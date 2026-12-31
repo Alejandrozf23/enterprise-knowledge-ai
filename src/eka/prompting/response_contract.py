@@ -2,7 +2,6 @@ import json
 
 from eka.prompting.prompt_models import AnswerStatus, GeneratedAnswer
 
-
 def _unique_object(pairs):
     result = {}
     for key, value in pairs:
