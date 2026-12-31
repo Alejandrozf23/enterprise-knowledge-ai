@@ -1,0 +1,176 @@
+{
+  "mode": "postgres_simulated",
+  "passed": true,
+  "groundedness_evaluated": false,
+  "pricing_assumption_usd_per_million": {
+    "input": "0.035",
+    "output": "0.14"
+  },
+  "limitations": "Curated public fixture; simulated answers are scripted; source match is not entailment. No production ACL or SLA assessment.",
+  "results": [
+    {
+      "case": "direct",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "Amazon S3 stores objects in buckets.",
+      "cited_labels": [
+        "s3"
+      ],
+      "abstention_reason": null,
+      "status_match": true,
+      "expected_source_match": true,
+      "request_digest": "2aa4e0c6fe9df93b21dbdab2a9231e87eaaa9479dcb75963766c53a0d90b73cd",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "model_id": "synthetic",
+      "preflight_strategy": "synthetic",
+      "telemetry": {
+        "stages_ms": [
+          [
+            "retrieval",
+            58.72179998550564
+          ],
+          [
+            "context_assembly",
+            0.08299999171867967
+          ],
+          [
+            "prompt_construction",
+            0.27600000612437725
+          ],
+          [
+            "generation",
+            0.10470004053786397
+          ],
+          [
+            "citation_resolution",
+            0.004200031980872154
+          ]
+        ],
+        "total_latency_ms": 59.23170002643019,
+        "candidate_count": 2,
+        "selected_evidence_count": 2,
+        "generation_calls": 1,
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 25,
+          "total_tokens": 205
+        },
+        "estimated_cost_usd": "0.0000098",
+        "potential_cost_usd": null
+      }
+    },
+    {
+      "case": "identifier",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "s3:PutObject",
+      "cited_labels": [
+        "iam"
+      ],
+      "abstention_reason": null,
+      "status_match": true,
+      "expected_source_match": true,
+      "request_digest": "32a9dfb39ba1fab4a5b1a741580d3738de68180fad9abf7197a051dadff99ed4",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "model_id": "synthetic",
+      "preflight_strategy": "synthetic",
+      "telemetry": {
+        "stages_ms": [
+          [
+            "retrieval",
+            57.589099975302815
+          ],
+          [
+            "context_assembly",
+            0.089599983766675
+          ],
+          [
+            "prompt_construction",
+            0.19480002811178565
+          ],
+          [
+            "generation",
+            0.08610001532360911
+          ],
+          [
+            "citation_resolution",
+            0.0036999699659645557
+          ]
+        ],
+        "total_latency_ms": 58.01130004692823,
+        "candidate_count": 2,
+        "selected_evidence_count": 2,
+        "generation_calls": 1,
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 25,
+          "total_tokens": 205
+        },
+        "estimated_cost_usd": "0.0000098",
+        "potential_cost_usd": null
+      }
+    },
+    {
+      "case": "unanswerable",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "answer": null,
+      "cited_labels": [],
+      "abstention_reason": "model_abstention",
+      "status_match": true,
+      "expected_source_match": true,
+      "request_digest": "971a307350d53f32bf176a5e57682cde7a2378642759ccfd55e15599fe50e15f",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "model_id": "synthetic",
+      "preflight_strategy": "synthetic",
+      "telemetry": {
+        "stages_ms": [
+          [
+            "retrieval",
+            55.62100000679493
+          ],
+          [
+            "context_assembly",
+            0.056699966080486774
+          ],
+          [
+            "prompt_construction",
+            0.24049996864050627
+          ],
+          [
+            "generation",
+            0.07789995288476348
+          ],
+          [
+            "citation_resolution",
+            0.00200001522898674
+          ]
+        ],
+        "total_latency_ms": 56.021799973677844,
+        "candidate_count": 2,
+        "selected_evidence_count": 2,
+        "generation_calls": 1,
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 25,
+          "total_tokens": 205
+        },
+        "estimated_cost_usd": "0.0000098",
+        "potential_cost_usd": null
+      }
+    }
+  ],
+  "configuration": {
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "reranker_revision": null,
+    "candidate_k": 10,
+    "final_top_k": 5,
+    "evidence_budget": 96,
+    "context_window": 128000,
+    "safety_margin": 128,
+    "generation": {
+      "max_output_tokens": 256,
+      "temperature": 0.0
+    }
+  }
+}

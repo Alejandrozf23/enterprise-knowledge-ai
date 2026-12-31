@@ -8,7 +8,7 @@
 
 EKA addresses a common enterprise knowledge problem: how to turn documents into searchable, traceable evidence and ultimately generate answers with attributable sources, while controlling latency, inference cost and failure recovery. It is a personal engineering portfolio, not an existing production service or a representation of an employer's systems.
 
-**Current scope:** AWS ingestion MVP validated in a personal development account; relational and vector persistence, hybrid retrieval, reranking and evaluation validated locally and in CI; context and prompt construction implemented; Bedrock generation adapter with offline contract tests. An isolated live Nova Micro Converse call passed the strict response contract; integrated live smoke testing and full question-to-answer orchestration remain separate milestones.
+**Current scope:** AWS ingestion MVP validated in a personal development account; relational and vector persistence, hybrid retrieval, reranking and evaluation validated locally and in CI. Versioned context/prompt construction and Amazon Bedrock generation are integrated through a synchronous RAG application service. The new orchestration has an offline smoke report; PostgreSQL and live end-to-end validation are separate opt-in steps. Previous isolated Bedrock smoke matched 4/5 expected statuses, with an unexpected adversarial abstention. Groundedness and production authorization remain unverified.
 
 ## Architecture
 
@@ -35,10 +35,11 @@ flowchart LR
     B --> G["LLMProvider / Converse"]
     G --> V["Strict JSON + citation validation"]
   end
-  V -.-> Z["Future: factual verification / RAG service"]
+  V --> Z["RAG result: answer, sources, usage, trace"]
+  Z -.-> FV["Future: factual verification"]
 ```
 
-The diagram describes component relationships, not a deployed end-to-end service. The AWS-to-local artifact handoff is not an automated distributed workflow. Retrieval, context, prompting and generation have independent evaluation entry points.
+The diagram describes component relationships, not a deployed end-to-end service. The AWS-to-local artifact handoff is not an automated distributed workflow. The RAG application service also composes these components into a single query flow. See [RAG orchestration](docs/rag_pipeline.md) for reproducible smoke commands and limitations.
 
 ## Engineering highlights
 
@@ -52,6 +53,7 @@ The diagram describes component relationships, not a deployed end-to-end service
 | Evaluation | Recall, MRR, MAP, graded nDCG, family-aware splits, paired bootstrap, Pareto analysis and illustrative regression gates |
 | Context and prompting | Budgeted evidence selection, exact deduplication with provenance, versioned prompts and request digests |
 | Generation | Provider abstraction, Nova Micro Converse adapter, explicit exact or estimated token preflight, strict answer contract, bounded attempts and estimated token cost |
+| RAG orchestration | Strict dependency-injected query service, early abstention, citation resolution, stage timing and usage accounting; offline smoke and opt-in database/live runners |
 | Software quality | Installable `src` package, unit and integration tests, Python 3.12/3.13 CI, wheel smoke checks |
 
 ## Experimental results

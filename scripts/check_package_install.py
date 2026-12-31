@@ -4,6 +4,10 @@ import importlib.util
 import sys
 
 EXPECTED = (
+    "eka.application.rag_models",
+    "eka.application.rag_service",
+    "eka.application.rag_telemetry",
+    "eka.application.rag_factory",
     "eka.generation.generation_models",
     "eka.generation.generation_errors",
     "eka.generation.llm_provider",

@@ -1,0 +1,156 @@
+{
+  "mode": "offline_simulated",
+  "passed": true,
+  "groundedness_evaluated": false,
+  "pricing_assumption_usd_per_million": {
+    "input": "0.035",
+    "output": "0.14"
+  },
+  "limitations": "Curated public fixture; simulated answers are scripted; source match is not entailment. No production ACL or SLA assessment.",
+  "results": [
+    {
+      "case": "direct",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "Amazon S3 stores objects in buckets.",
+      "cited_labels": [
+        "s3"
+      ],
+      "abstention_reason": null,
+      "status_match": true,
+      "expected_source_match": true,
+      "request_digest": "2aa4e0c6fe9df93b21dbdab2a9231e87eaaa9479dcb75963766c53a0d90b73cd",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "model_id": "synthetic",
+      "preflight_strategy": "synthetic",
+      "telemetry": {
+        "stages_ms": [
+          [
+            "retrieval",
+            0.1631400000405847
+          ],
+          [
+            "context_assembly",
+            0.06045899999662652
+          ],
+          [
+            "prompt_construction",
+            0.1640710001993284
+          ],
+          [
+            "generation",
+            0.20561199971780297
+          ],
+          [
+            "citation_resolution",
+            0.0027940000109083485
+          ]
+        ],
+        "total_latency_ms": 0.6190090002746729,
+        "candidate_count": 2,
+        "selected_evidence_count": 2,
+        "generation_calls": 1,
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 25,
+          "total_tokens": 205
+        },
+        "estimated_cost_usd": "0.0000098",
+        "potential_cost_usd": null
+      }
+    },
+    {
+      "case": "identifier",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "s3:PutObject",
+      "cited_labels": [
+        "iam"
+      ],
+      "abstention_reason": null,
+      "status_match": true,
+      "expected_source_match": true,
+      "request_digest": "32a9dfb39ba1fab4a5b1a741580d3738de68180fad9abf7197a051dadff99ed4",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "model_id": "synthetic",
+      "preflight_strategy": "synthetic",
+      "telemetry": {
+        "stages_ms": [
+          [
+            "retrieval",
+            0.0668479997329996
+          ],
+          [
+            "context_assembly",
+            0.03172700007780804
+          ],
+          [
+            "prompt_construction",
+            0.08814000011625467
+          ],
+          [
+            "generation",
+            0.039678000121057266
+          ],
+          [
+            "citation_resolution",
+            0.0018519999684940558
+          ]
+        ],
+        "total_latency_ms": 0.23991199986994616,
+        "candidate_count": 2,
+        "selected_evidence_count": 2,
+        "generation_calls": 1,
+        "usage": {
+          "input_tokens": 180,
+          "output_tokens": 25,
+          "total_tokens": 205
+        },
+        "estimated_cost_usd": "0.0000098",
+        "potential_cost_usd": null
+      }
+    },
+    {
+      "case": "unanswerable",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "answer": null,
+      "cited_labels": [],
+      "abstention_reason": "no_candidates",
+      "status_match": true,
+      "expected_source_match": true,
+      "request_digest": null,
+      "template_digest": null,
+      "model_id": null,
+      "preflight_strategy": null,
+      "telemetry": {
+        "stages_ms": [
+          [
+            "retrieval",
+            0.01964900002349168
+          ]
+        ],
+        "total_latency_ms": 0.02303400015080115,
+        "candidate_count": 0,
+        "selected_evidence_count": 0,
+        "generation_calls": 0,
+        "usage": null,
+        "estimated_cost_usd": null,
+        "potential_cost_usd": null
+      }
+    }
+  ],
+  "configuration": {
+    "revision": null,
+    "reranker_revision": null,
+    "candidate_k": 10,
+    "final_top_k": 5,
+    "evidence_budget": 96,
+    "context_window": 128000,
+    "safety_margin": 128,
+    "generation": {
+      "max_output_tokens": 256,
+      "temperature": 0.0
+    }
+  }
+}
