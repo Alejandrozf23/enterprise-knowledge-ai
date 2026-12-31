@@ -3,7 +3,6 @@ from enum import StrEnum
 
 from eka.context.context_models import Source
 
-
 class AnswerStatus(StrEnum):
     ANSWERED = 'ANSWERED'
     INSUFFICIENT_EVIDENCE = 'INSUFFICIENT_EVIDENCE'

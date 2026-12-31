@@ -8,7 +8,6 @@ from eka.context.token_counter import TokenCounter, count_checked
 from eka.prompting.prompt_models import PromptMessage, PromptRequest
 from eka.prompting.prompt_templates import PROMPT_VERSION, SYSTEM_INSTRUCTIONS
 
-
 def canonical_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True,
                       separators=(',', ':'), allow_nan=False)
