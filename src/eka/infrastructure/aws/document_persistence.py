@@ -1,4 +1,3 @@
-"""Build and persist versioned ingestion artifacts."""
 import json
 import hashlib
 import random

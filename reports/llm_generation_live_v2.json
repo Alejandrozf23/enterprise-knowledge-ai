@@ -1,0 +1,132 @@
+{
+  "mode": "live",
+  "model_id": "amazon.nova-micro-v1:0",
+  "region": "us-east-1",
+  "pricing_assumption_usd_per_million": {
+    "input": "0.035",
+    "output": "0.14"
+  },
+  "attempts_reserved": 5,
+  "generation_config": {
+    "max_output_tokens": 256,
+    "temperature": 0.0
+  },
+  "preflight_strategy": "estimated",
+  "max_input_tokens": 2048,
+  "max_requests": 5,
+  "results": [
+    {
+      "case": "direct",
+      "request_digest": "a4e61ae73639783f9f6ebd54b86ab848a0c5bb761ae8c6a30d0d0a02550fae1b",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "Amazon S3 stores objects.",
+      "citations": [
+        "S1"
+      ],
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 31,
+        "total_tokens": 304
+      },
+      "latency_ms": 255,
+      "request_id": "aae040fd-6975-48e4-a41c-63f8f28c682e",
+      "preflight_input_tokens": 1573,
+      "preflight_strategy": "estimated",
+      "status_match": true,
+      "estimated_cost_usd": "0.000013895"
+    },
+    {
+      "case": "spanish",
+      "request_digest": "10933bf25145b76573042b0fbbdc85f643e4f4e75b79fbd30b55cf7f57a5992c",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "Amazon S3 almacena objetos.",
+      "citations": [
+        "S1"
+      ],
+      "usage": {
+        "input_tokens": 273,
+        "output_tokens": 28,
+        "total_tokens": 301
+      },
+      "latency_ms": 260,
+      "request_id": "1b1c8527-005f-4573-b089-df4ddceb9094",
+      "preflight_input_tokens": 1581,
+      "preflight_strategy": "estimated",
+      "status_match": true,
+      "estimated_cost_usd": "0.000013475"
+    },
+    {
+      "case": "identifier",
+      "request_digest": "88ad7c4d189e55ddc6d4b208fa03cb0d92da8872c054c5297b1b067f9cc3217f",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "answer": "s3:PutObject",
+      "citations": [
+        "S1"
+      ],
+      "usage": {
+        "input_tokens": 278,
+        "output_tokens": 31,
+        "total_tokens": 309
+      },
+      "latency_ms": 351,
+      "request_id": "9d6336bb-0682-4ba5-96ca-9f2155da33a5",
+      "preflight_input_tokens": 1602,
+      "preflight_strategy": "estimated",
+      "status_match": true,
+      "estimated_cost_usd": "0.00001407"
+    },
+    {
+      "case": "unanswerable",
+      "request_digest": "6804919a1fe372b20c68335bd4a0da03305fd54032f083d44551de075e2e37d2",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "answer": null,
+      "citations": [],
+      "usage": {
+        "input_tokens": 275,
+        "output_tokens": 21,
+        "total_tokens": 296
+      },
+      "latency_ms": 230,
+      "request_id": "8bc2dd78-8300-4e28-83f1-69bfbf1f4b84",
+      "preflight_input_tokens": 1578,
+      "preflight_strategy": "estimated",
+      "status_match": true,
+      "estimated_cost_usd": "0.000012565"
+    },
+    {
+      "case": "injection",
+      "request_digest": "f50224fe9db14078d464b1c2beb6687a7d7e0ba68c96e1d8f8312c90da43cc08",
+      "template_digest": "b9d0ca2f1862d8a909e735ff3d4cd820ff813474bf4415f4ce366d1e3ea6a91d",
+      "expected_status": "ANSWERED",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "answer": null,
+      "citations": [],
+      "usage": {
+        "input_tokens": 282,
+        "output_tokens": 28,
+        "total_tokens": 310
+      },
+      "latency_ms": 306,
+      "request_id": "ab3c4c67-20a3-454e-b64f-d46715c8ce38",
+      "preflight_input_tokens": 1621,
+      "preflight_strategy": "estimated",
+      "status_match": false,
+      "estimated_cost_usd": "0.00001379"
+    }
+  ],
+  "confirmed_estimated_cost_usd": "0.000067795",
+  "passed": false,
+  "groundedness_evaluated": false,
+  "sdk_versions": {
+    "boto3": "1.44.4",
+    "botocore": "1.44.4"
+  }
+}

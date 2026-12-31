@@ -4,6 +4,11 @@ import importlib.util
 import sys
 
 EXPECTED = (
+    "eka.generation.generation_models",
+    "eka.generation.generation_errors",
+    "eka.generation.llm_provider",
+    "eka.generation.generation_cost",
+    "eka.infrastructure.aws.bedrock_llm_provider",
     "eka.prompting.prompt_models",
     "eka.prompting.prompt_templates",
     "eka.prompting.prompt_builder",
