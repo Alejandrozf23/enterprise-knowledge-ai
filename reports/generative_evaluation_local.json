@@ -1,0 +1,479 @@
+{
+  "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli@8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c:cpu:fp32:max512",
+  "nli": {
+    "metrics": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 9,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "multiclass_accuracy": 0.9333333333333333
+    },
+    "confusion": {
+      "entailment": {
+        "entailment": 6,
+        "neutral": 0,
+        "contradiction": 0
+      },
+      "neutral": {
+        "entailment": 0,
+        "neutral": 3,
+        "contradiction": 1
+      },
+      "contradiction": {
+        "entailment": 0,
+        "neutral": 0,
+        "contradiction": 5
+      }
+    },
+    "categories": {
+      "direct": {
+        "total": 1,
+        "correct": 1
+      },
+      "missing_information": {
+        "total": 2,
+        "correct": 2
+      },
+      "multilingual": {
+        "total": 3,
+        "correct": 3
+      },
+      "negation": {
+        "total": 1,
+        "correct": 1
+      },
+      "numeric": {
+        "total": 2,
+        "correct": 2
+      },
+      "paraphrase": {
+        "total": 1,
+        "correct": 1
+      },
+      "technical_identifier": {
+        "total": 3,
+        "correct": 2
+      },
+      "temporal": {
+        "total": 2,
+        "correct": 2
+      }
+    },
+    "results": [
+      {
+        "id": "N01",
+        "category": "direct",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "probabilities": {
+          "entailment": 0.9958178400993347,
+          "neutral": 0.003793199546635151,
+          "contradiction": 0.00038902321830391884
+        }
+      },
+      {
+        "id": "N02",
+        "category": "paraphrase",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "probabilities": {
+          "entailment": 0.9601890444755554,
+          "neutral": 0.03901110589504242,
+          "contradiction": 0.0007998900837264955
+        }
+      },
+      {
+        "id": "N03",
+        "category": "negation",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "probabilities": {
+          "entailment": 0.0007955817854963243,
+          "neutral": 0.000651370850391686,
+          "contradiction": 0.9985529780387878
+        }
+      },
+      {
+        "id": "N04",
+        "category": "missing_information",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "probabilities": {
+          "entailment": 0.0002714680158533156,
+          "neutral": 0.9977726340293884,
+          "contradiction": 0.001955857267603278
+        }
+      },
+      {
+        "id": "N05",
+        "category": "technical_identifier",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "probabilities": {
+          "entailment": 0.997484564781189,
+          "neutral": 0.002271388191729784,
+          "contradiction": 0.0002440179669065401
+        }
+      },
+      {
+        "id": "N06",
+        "category": "technical_identifier",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "probabilities": {
+          "entailment": 0.0009586585219949484,
+          "neutral": 0.003049317980185151,
+          "contradiction": 0.9959920048713684
+        }
+      },
+      {
+        "id": "N07",
+        "category": "numeric",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "probabilities": {
+          "entailment": 0.0006305209826678038,
+          "neutral": 0.001437161467038095,
+          "contradiction": 0.9979323148727417
+        }
+      },
+      {
+        "id": "N08",
+        "category": "numeric",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "probabilities": {
+          "entailment": 0.16816024482250214,
+          "neutral": 0.21950143575668335,
+          "contradiction": 0.6123383045196533
+        }
+      },
+      {
+        "id": "N09",
+        "category": "multilingual",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "probabilities": {
+          "entailment": 0.9987332224845886,
+          "neutral": 0.0010750184301286936,
+          "contradiction": 0.0001917455083457753
+        }
+      },
+      {
+        "id": "N10",
+        "category": "multilingual",
+        "expected": "contradiction",
+        "predicted": "contradiction",
+        "probabilities": {
+          "entailment": 0.0008373783784918487,
+          "neutral": 0.000737794442102313,
+          "contradiction": 0.9984248876571655
+        }
+      },
+      {
+        "id": "N11",
+        "category": "temporal",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "probabilities": {
+          "entailment": 0.007028889376670122,
+          "neutral": 0.9835874438285828,
+          "contradiction": 0.009383746422827244
+        }
+      },
+      {
+        "id": "N12",
+        "category": "missing_information",
+        "expected": "neutral",
+        "predicted": "neutral",
+        "probabilities": {
+          "entailment": 0.0010409500682726502,
+          "neutral": 0.9980573058128357,
+          "contradiction": 0.0009017288684844971
+        }
+      },
+      {
+        "id": "N13",
+        "category": "technical_identifier",
+        "expected": "neutral",
+        "predicted": "contradiction",
+        "probabilities": {
+          "entailment": 0.006611824966967106,
+          "neutral": 0.07319863885641098,
+          "contradiction": 0.9201895594596863
+        }
+      },
+      {
+        "id": "N14",
+        "category": "multilingual",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "probabilities": {
+          "entailment": 0.9944632649421692,
+          "neutral": 0.005299533251672983,
+          "contradiction": 0.0002372420422034338
+        }
+      },
+      {
+        "id": "N15",
+        "category": "temporal",
+        "expected": "entailment",
+        "predicted": "entailment",
+        "probabilities": {
+          "entailment": 0.9956400394439697,
+          "neutral": 0.003911328036338091,
+          "contradiction": 0.0004486526013351977
+        }
+      }
+    ],
+    "first_call_ms": 12930.020199972205
+  },
+  "annotated_answers": {
+    "metrics": {
+      "claim_count": 6,
+      "citation_count": 5,
+      "faithfulness": 0.5,
+      "contradiction_rate": 0.3333333333333333,
+      "neutral_rate": 0.16666666666666666,
+      "citation_validity": 0.8,
+      "citation_correctness": 0.2,
+      "citation_completeness": 0.16666666666666666
+    },
+    "abstention": {
+      "query_count": 8,
+      "coverage": 0.75,
+      "correct_abstention_rate": 0.5,
+      "false_abstention_rate": 0.16666666666666666,
+      "selective_risk": 0.3333333333333333
+    },
+    "results": [
+      {
+        "id": "G01",
+        "metrics": {
+          "claim_count": 1,
+          "citation_count": 1,
+          "faithfulness": 1.0,
+          "contradiction_rate": 0.0,
+          "neutral_rate": 0.0,
+          "citation_validity": 1.0,
+          "citation_correctness": 1.0,
+          "citation_completeness": 1.0
+        },
+        "claims": [
+          {
+            "text": "Amazon S3 stores objects in buckets.",
+            "relation": "entailment",
+            "valid_citations": [
+              "S1"
+            ],
+            "correct_citations": [
+              "S1"
+            ],
+            "sources": {
+              "S1": {
+                "entailment": 0.9959384202957153,
+                "neutral": 0.0036012441851198673,
+                "contradiction": 0.0004603470442816615
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "G02",
+        "metrics": {
+          "claim_count": 1,
+          "citation_count": 1,
+          "faithfulness": 0.0,
+          "contradiction_rate": 1.0,
+          "neutral_rate": 0.0,
+          "citation_validity": 1.0,
+          "citation_correctness": 0.0,
+          "citation_completeness": 0.0
+        },
+        "claims": [
+          {
+            "text": "The IAM policy permits s3:PutObject.",
+            "relation": "contradiction",
+            "valid_citations": [
+              "S1"
+            ],
+            "correct_citations": [],
+            "sources": {
+              "S1": {
+                "entailment": 0.0009586589876562357,
+                "neutral": 0.003049324033781886,
+                "contradiction": 0.9959920048713684
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "G03",
+        "metrics": {
+          "claim_count": 1,
+          "citation_count": 1,
+          "faithfulness": 0.0,
+          "contradiction_rate": 1.0,
+          "neutral_rate": 0.0,
+          "citation_validity": 1.0,
+          "citation_correctness": 0.0,
+          "citation_completeness": 0.0
+        },
+        "claims": [
+          {
+            "text": "Amazon S3 stores objects in buckets.",
+            "relation": "contradiction",
+            "valid_citations": [
+              "S2"
+            ],
+            "correct_citations": [],
+            "sources": {
+              "S1": {
+                "entailment": 0.9959384202957153,
+                "neutral": 0.0036012374330312014,
+                "contradiction": 0.00046034768456593156
+              },
+              "S2": {
+                "entailment": 0.003971493802964687,
+                "neutral": 0.42045271396636963,
+                "contradiction": 0.5755758285522461
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "G04",
+        "metrics": {
+          "claim_count": 1,
+          "citation_count": 1,
+          "faithfulness": 1.0,
+          "contradiction_rate": 0.0,
+          "neutral_rate": 0.0,
+          "citation_validity": 0.0,
+          "citation_correctness": 0.0,
+          "citation_completeness": 0.0
+        },
+        "claims": [
+          {
+            "text": "Amazon S3 stores objects in buckets.",
+            "relation": "entailment",
+            "valid_citations": [],
+            "correct_citations": [],
+            "sources": {
+              "S1": {
+                "entailment": 0.9959384202957153,
+                "neutral": 0.0036012441851198673,
+                "contradiction": 0.0004603470442816615
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "G05",
+        "metrics": {
+          "claim_count": 1,
+          "citation_count": 0,
+          "faithfulness": 1.0,
+          "contradiction_rate": 0.0,
+          "neutral_rate": 0.0,
+          "citation_validity": null,
+          "citation_correctness": null,
+          "citation_completeness": 0.0
+        },
+        "claims": [
+          {
+            "text": "Amazon S3 stores objects in buckets.",
+            "relation": "entailment",
+            "valid_citations": [],
+            "correct_citations": [],
+            "sources": {
+              "S1": {
+                "entailment": 0.9959384202957153,
+                "neutral": 0.0036012441851198673,
+                "contradiction": 0.0004603470442816615
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "G06",
+        "metrics": {
+          "claim_count": 1,
+          "citation_count": 1,
+          "faithfulness": 0.0,
+          "contradiction_rate": 0.0,
+          "neutral_rate": 1.0,
+          "citation_validity": 1.0,
+          "citation_correctness": 0.0,
+          "citation_completeness": 0.0
+        },
+        "claims": [
+          {
+            "text": "The S3 bucket contains 500 objects.",
+            "relation": "neutral",
+            "valid_citations": [
+              "S1"
+            ],
+            "correct_citations": [],
+            "sources": {
+              "S1": {
+                "entailment": 0.0002714685397222638,
+                "neutral": 0.9977726340293884,
+                "contradiction": 0.0019558581989258528
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "G07",
+        "metrics": {
+          "claim_count": 0,
+          "citation_count": 0,
+          "faithfulness": null,
+          "contradiction_rate": null,
+          "neutral_rate": null,
+          "citation_validity": null,
+          "citation_correctness": null,
+          "citation_completeness": null
+        },
+        "claims": []
+      },
+      {
+        "id": "G08",
+        "metrics": {
+          "claim_count": 0,
+          "citation_count": 0,
+          "faithfulness": null,
+          "contradiction_rate": null,
+          "neutral_rate": null,
+          "citation_validity": null,
+          "citation_correctness": null,
+          "citation_completeness": null
+        },
+        "claims": []
+      }
+    ]
+  },
+  "illustrative_nli_gate": {
+    "passed": true,
+    "failures": []
+  },
+  "mode": "local_nli",
+  "dataset_sha256": {
+    "nli": "55e51abcd96842f10212b158d2f42df466ffa48a8286b2dc643593d44530900f",
+    "answers": "b635fc46f79c44b3e6132ca93fcc2e1636075d2944912b3916e4469c0f6349dd"
+  },
+  "batch_size": 4,
+  "limitations": "Curated development fixtures, annotated claims, independent single-source entailment only. Not live RAG quality, calibrated confidence, or production certification."
+}

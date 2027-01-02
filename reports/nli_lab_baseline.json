@@ -1,0 +1,36 @@
+{
+  "mode": "user_recorded_lab",
+  "model_id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "device": "cpu",
+  "dtype": "float32",
+  "runs": [
+    {
+      "batch_size": 4,
+      "cases": 15,
+      "correct": 14,
+      "accuracy": 0.933333,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "total_inference_ms": 1648.18,
+      "amortized_ms_per_pair": 109.879,
+      "misclassified": [
+        "N13"
+      ]
+    },
+    {
+      "batch_size": 1,
+      "cases": 15,
+      "correct": 14,
+      "accuracy": 0.933333,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "total_inference_ms": 2205.424,
+      "amortized_ms_per_pair": 147.028,
+      "misclassified": [
+        "N13"
+      ]
+    }
+  ],
+  "limitations": "Historical single run per batch size; development fixture, not an independent test or production SLA."
+}

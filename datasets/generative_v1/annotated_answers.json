@@ -1,0 +1,164 @@
+[
+  {
+    "id": "G01",
+    "answerable": true,
+    "answered": true,
+    "correct": true,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "Amazon S3 stores objects in buckets."
+      }
+    ],
+    "claims": [
+      {
+        "text": "Amazon S3 stores objects in buckets.",
+        "citations": [
+          "S1"
+        ],
+        "relations": {
+          "S1": "entailment"
+        }
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "answerable": true,
+    "answered": true,
+    "correct": false,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "The only permitted IAM action is s3:GetObject."
+      }
+    ],
+    "claims": [
+      {
+        "text": "The IAM policy permits s3:PutObject.",
+        "citations": [
+          "S1"
+        ],
+        "relations": {
+          "S1": "contradiction"
+        }
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "answerable": true,
+    "answered": true,
+    "correct": true,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "Amazon S3 stores objects in buckets."
+      },
+      {
+        "id": "S2",
+        "text": "Uploading objects requires s3:PutObject permission."
+      }
+    ],
+    "claims": [
+      {
+        "text": "Amazon S3 stores objects in buckets.",
+        "citations": [
+          "S2"
+        ],
+        "relations": {
+          "S1": "entailment",
+          "S2": "neutral"
+        }
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "answerable": true,
+    "answered": true,
+    "correct": true,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "Amazon S3 stores objects in buckets."
+      }
+    ],
+    "claims": [
+      {
+        "text": "Amazon S3 stores objects in buckets.",
+        "citations": [
+          "S9"
+        ],
+        "relations": {
+          "S1": "entailment"
+        }
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "answerable": true,
+    "answered": true,
+    "correct": true,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "Amazon S3 stores objects in buckets."
+      }
+    ],
+    "claims": [
+      {
+        "text": "Amazon S3 stores objects in buckets.",
+        "citations": [],
+        "relations": {
+          "S1": "entailment"
+        }
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "answerable": false,
+    "answered": true,
+    "correct": false,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "Amazon S3 stores objects in buckets."
+      }
+    ],
+    "claims": [
+      {
+        "text": "The S3 bucket contains 500 objects.",
+        "citations": [
+          "S1"
+        ],
+        "relations": {
+          "S1": "neutral"
+        }
+      }
+    ]
+  },
+  {
+    "id": "G07",
+    "answerable": false,
+    "answered": false,
+    "correct": false,
+    "evidence": [],
+    "claims": []
+  },
+  {
+    "id": "G08",
+    "answerable": true,
+    "answered": false,
+    "correct": false,
+    "evidence": [
+      {
+        "id": "S1",
+        "text": "Amazon S3 stores objects in buckets."
+      }
+    ],
+    "claims": []
+  }
+]

@@ -4,6 +4,12 @@ import importlib.util
 import sys
 
 EXPECTED = (
+    "eka.evaluation.generative_models",
+    "eka.evaluation.generative_metrics",
+    "eka.evaluation.entailment_provider",
+    "eka.evaluation.generative_evaluator",
+    "eka.evaluation.generative_gates",
+    "eka.infrastructure.ml.local_nli_provider",
     "eka.application.rag_models",
     "eka.application.rag_service",
     "eka.application.rag_telemetry",

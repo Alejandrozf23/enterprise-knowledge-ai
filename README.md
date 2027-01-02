@@ -8,7 +8,7 @@
 
 EKA addresses a common enterprise knowledge problem: how to turn documents into searchable, traceable evidence and ultimately generate answers with attributable sources, while controlling latency, inference cost and failure recovery. It is a personal engineering portfolio, not an existing production service or a representation of an employer's systems.
 
-**Current scope:** AWS ingestion MVP validated in a personal development account; relational and vector persistence, hybrid retrieval, reranking and evaluation validated locally and in CI. Versioned context/prompt construction and Amazon Bedrock generation are integrated through a synchronous RAG application service. The new orchestration has an offline smoke report; PostgreSQL and live end-to-end validation are separate opt-in steps. Previous isolated Bedrock smoke matched 4/5 expected statuses, with an unexpected adversarial abstention. Groundedness and production authorization remain unverified.
+**Current scope:** AWS ingestion MVP validated in a personal development account; relational and vector persistence, hybrid retrieval, reranking and evaluation validated locally and in CI. The synchronous RAG service integrates versioned context/prompt construction with Amazon Bedrock generation. A curated live PostgreSQL + Bedrock smoke passed; it does not establish answer quality or production readiness. Offline generative evaluation now separates claim support, contradiction, citation quality and abstention, using annotated fixtures and an optional revision-pinned NLI adapter. Production authorization, independent generative quality validation and cloud deployment of the full RAG service remain future work.
 
 ## Architecture
 
@@ -36,7 +36,7 @@ flowchart LR
     G --> V["Strict JSON + citation validation"]
   end
   V --> Z["RAG result: answer, sources, usage, trace"]
-  Z -.-> FV["Future: factual verification"]
+  Z -. "captured evidence + annotated claims" .-> FV["Offline generative evaluation / NLI"]
 ```
 
 The diagram describes component relationships, not a deployed end-to-end service. The AWS-to-local artifact handoff is not an automated distributed workflow. The RAG application service also composes these components into a single query flow. See [RAG orchestration](docs/rag_pipeline.md) for reproducible smoke commands and limitations.
@@ -54,11 +54,12 @@ The diagram describes component relationships, not a deployed end-to-end service
 | Context and prompting | Budgeted evidence selection, exact deduplication with provenance, versioned prompts and request digests |
 | Generation | Provider abstraction, Nova Micro Converse adapter, explicit exact or estimated token preflight, strict answer contract, bounded attempts and estimated token cost |
 | RAG orchestration | Strict dependency-injected query service, early abstention, citation resolution, stage timing and usage accounting; offline smoke and opt-in database/live runners |
+| Generative evaluation | Offline atomic-claim NLI, citation validity/correctness/completeness, abstention and selective risk; explicit quality gates and annotated fixtures |
 | Software quality | Installable `src` package, unit and integration tests, Python 3.12/3.13 CI, wheel smoke checks |
 
 ## Experimental results
 
-The initial generation integration reached 768 passing tests with local FTS enabled (20 skipped), before the capability-aware preflight correction. CI also runs separate PostgreSQL and ANN integration workflows; live status is shown by the badges above.
+The end-to-end RAG integration reached 787 passing tests with local FTS enabled (20 skipped), before the generative evaluation increment. CI also runs separate PostgreSQL and ANN integration workflows; live status is shown by the badges above.
 
 Results below are historical local measurements on curated technical fixtures, not production SLAs or claims of generalization. The held-out retrieval fixture contains 10 questions (8 answerable); ranking metrics exclude unanswerable questions. Latencies are sequential p95 measurements on a development machine, not concurrent load tests.
 
@@ -74,6 +75,10 @@ Source: [held-out retrieval report](reports/advanced_retrieval_test.json). The s
 
 Additional evidence: [ANN benchmark](reports/ann_benchmark.json), [embedding cache concurrency](reports/embedding_cache.json), [hybrid retrieval](reports/hybrid_retrieval.json), [reranking](reports/reranking.json), [context assembly](reports/context_assembly.json), [prompt construction](reports/prompt_construction.json), [simulated generation smoke](reports/llm_generation.json). The generation smoke is scripted and cannot establish groundedness, answer correctness or resistance to prompt injection.
 
+### Generative evaluation evidence
+
+The [live RAG smoke](reports/rag_pipeline_live_v3.json) validates the curated query flow, not factual support. The [local NLI lab](reports/nli_lab_baseline.json) achieved 14/15 correct three-class predictions and binary support F1 of 1.00 on fifteen development pairs; one neutral example was misclassified as contradiction. Batch 4 reduced total measured inference time from 2.21 s to 1.65 s. These small, single-run results are not calibrated or representative of production. The [fixture-oracle report](reports/generative_evaluation_simulated.json) verifies metric plumbing only. See [generative evaluation](docs/generative_evaluation.md) for reproduction and limitations.
+
 ## Quick start (no AWS calls)
 
 Prerequisites: Python 3.12 or 3.13, Git; Docker Compose for database exercises only. From the repository root (Windows CMD):
@@ -88,6 +93,7 @@ python -m pip install -e . --no-deps
 python scripts/check_package_install.py
 python -m pytest -q
 python -m scripts.evaluate_llm_generation
+python -m scripts.evaluate_generative --output reports/generative_evaluation_smoke.json
 ```
 
 On Linux/macOS, activate with `source .venv/bin/activate`. The normal test suite skips integration cases that require explicit configuration; CI provisions disposable PostgreSQL and executes those separately. The generation smoke does not need model weights, a database or AWS credentials.
@@ -98,7 +104,7 @@ For PostgreSQL, copy `.env.example` to `.env`, choose a local-only password and 
 
 ```text
 src/eka/
-  application/       Document-to-vector orchestration
+  application/       Document-to-vector and RAG orchestration
   documents/         Domain models, identity, ingestion and chunking
   persistence/       Repository contracts
   embeddings/        Embedding interfaces, cache, vector operations
@@ -108,7 +114,7 @@ src/eka/
   prompting/         Prompt construction and answer contract
   generation/        LLM abstraction, results, errors and pricing
   infrastructure/    AWS, PostgreSQL and local ML adapters
-  evaluation/        Metrics and experiment utilities
+  evaluation/        Retrieval and generative evaluation, quality gates
 scripts/             Reproducible experiment entry points
 sql/                 Schema and integrity checks
 tests/               Unit and integration tests
@@ -130,4 +136,4 @@ docs/                Design and reproduction guides
 
 [Package architecture](docs/package_architecture.md) · [Embedding cache](docs/embedding_cache.md) · [Hybrid retrieval](docs/hybrid_retrieval.md) · [Advanced evaluation](docs/advanced_retrieval_evaluation.md) · [Context engineering](docs/context_engineering.md) · [Prompt construction](docs/prompt_construction.md) · [LLM generation](docs/llm_generation.md)
 
-Next milestones: integrated live generation validation, an integrated question-to-answer service, groundedness/answerability evaluation, access controls and deployment hardening. The refactored SAM artifact can be built locally; the previously validated cloud ingestion stack is not evidence that the newer generation or database components have been deployed.
+Next milestones: independent generative evaluation, automated claim extraction, access controls, API delivery and deployment hardening. The refactored SAM artifact can be built locally; the previously validated cloud ingestion stack is not evidence that the newer generation or database components have been deployed.

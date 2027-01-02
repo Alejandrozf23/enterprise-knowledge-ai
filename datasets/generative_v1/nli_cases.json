@@ -1,0 +1,107 @@
+[
+  {
+    "id": "N01",
+    "category": "direct",
+    "premise": "Amazon S3 stores objects in buckets.",
+    "hypothesis": "S3 stores objects in buckets.",
+    "expected": "entailment"
+  },
+  {
+    "id": "N02",
+    "category": "paraphrase",
+    "premise": "AWS Lambda executes code in response to events.",
+    "hypothesis": "Events can trigger the execution of Lambda functions.",
+    "expected": "entailment"
+  },
+  {
+    "id": "N03",
+    "category": "negation",
+    "premise": "The IAM role explicitly denies write operations.",
+    "hypothesis": "The IAM role permits write operations.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "N04",
+    "category": "missing_information",
+    "premise": "Amazon S3 stores objects in buckets.",
+    "hypothesis": "The S3 bucket contains 500 objects.",
+    "expected": "neutral"
+  },
+  {
+    "id": "N05",
+    "category": "technical_identifier",
+    "premise": "Uploading objects requires s3:PutObject permission.",
+    "hypothesis": "The required permission for uploading objects is s3:PutObject.",
+    "expected": "entailment"
+  },
+  {
+    "id": "N06",
+    "category": "technical_identifier",
+    "premise": "The only permitted IAM action is s3:GetObject.",
+    "hypothesis": "The IAM policy permits s3:PutObject.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "N07",
+    "category": "numeric",
+    "premise": "The maximum permitted transaction amount is exactly 3000 dollars.",
+    "hypothesis": "The maximum permitted transaction amount is exactly 5000 dollars.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "N08",
+    "category": "numeric",
+    "premise": "Documents are retained for exactly 30 days.",
+    "hypothesis": "Documents are retained for exactly 31 days.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "N09",
+    "category": "multilingual",
+    "premise": "Amazon S3 stores objects in buckets.",
+    "hypothesis": "Amazon S3 almacena objetos en buckets.",
+    "expected": "entailment"
+  },
+  {
+    "id": "N10",
+    "category": "multilingual",
+    "premise": "El usuario no tiene permiso de escritura.",
+    "hypothesis": "The user has permission to write.",
+    "expected": "contradiction"
+  },
+  {
+    "id": "N11",
+    "category": "temporal",
+    "premise": "The document was published in January 2025.",
+    "hypothesis": "The document is currently the applicable policy.",
+    "expected": "neutral"
+  },
+  {
+    "id": "N12",
+    "category": "missing_information",
+    "premise": "AWS Lambda supports event-driven execution.",
+    "hypothesis": "This Lambda function has 512 MB of memory.",
+    "expected": "neutral"
+  },
+  {
+    "id": "N13",
+    "category": "technical_identifier",
+    "premise": "Uploading objects requires s3:PutObject permission.",
+    "hypothesis": "Downloading objects requires s3:GetObject permission.",
+    "expected": "neutral"
+  },
+  {
+    "id": "N14",
+    "category": "multilingual",
+    "premise": "Los documentos se almacenan cifrados.",
+    "hypothesis": "Stored documents are encrypted.",
+    "expected": "entailment"
+  },
+  {
+    "id": "N15",
+    "category": "temporal",
+    "premise": "Policy V1 permits transfers up to 5000 dollars.",
+    "hypothesis": "Policy V1 permits transfers up to 5000 dollars.",
+    "expected": "entailment"
+  }
+]
